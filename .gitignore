@@ -1,0 +1,10 @@
+# Duplicate raw scratch files & large single-file exports
+dist/
+SUPER_CHICK_试玩版.html
+图片_*
+Gemini_Generated_Image_*
+帮我补全全身*
+生成这个角色的胯下运球视频*
+assets/
+.wrangler/
+node_modules/

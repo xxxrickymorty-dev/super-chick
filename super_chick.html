@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>SUPER CHICK 街机换装工坊</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -338,6 +338,47 @@
     .toast.show {
       transform: translateX(-50%) translateY(0);
     }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 10px 10px calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+      header h1 { font-size: 18px !important; }
+      header .comic-btn {
+        padding: 7px 10px !important;
+        font-size: 12px !important;
+        white-space: nowrap;
+      }
+      .stage-frame {
+        max-height: 46vh;
+        aspect-ratio: 4 / 4.25;
+        margin: 0 auto;
+        border-width: 3.5px;
+        border-radius: 22px;
+        box-shadow: 0 5px 0 var(--ink-1);
+      }
+      .studio-panel {
+        border-radius: 18px;
+      }
+      .slot-tab {
+        padding: 7px 4px;
+        min-height: 46px;
+        font-size: 11px;
+      }
+      .wardrobe-card {
+        padding: 8px !important;
+      }
+      .icon-badge {
+        width: 32px;
+        height: 32px;
+        font-size: 17px;
+      }
+      .mode-btn {
+        font-size: 10.5px !important;
+        padding: 7px 2px !important;
+        white-space: nowrap;
+      }
+    }
   </style>
 </head>
 <body class="py-4 px-3 sm:py-5 sm:px-6">
@@ -367,16 +408,16 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <a id="btn-go-fight" href="super_chick_fight.html" class="comic-btn !bg-[#ff74c6] px-3 py-2 text-xs sm:text-sm flex items-center gap-1.5 no-underline">
+      <div class="flex items-center gap-2 w-full sm:w-auto">
+        <a id="btn-go-fight" href="super_chick_fight.html" class="comic-btn !bg-[#ff74c6] flex-1 sm:flex-none justify-center px-3 py-2 text-xs sm:text-sm flex items-center gap-1.5 no-underline">
           <span>⚔️</span><span>带着穿搭去格斗</span>
         </a>
-        <button id="btn-sound" class="comic-btn px-3 py-2 text-xs sm:text-sm flex items-center gap-1.5" type="button">
+        <button id="btn-sound" class="comic-btn px-3 py-2 text-xs sm:text-sm flex items-center gap-1.5 shrink-0" type="button">
           <span id="sound-icon">🔊</span>
           <span id="sound-label" class="hidden sm:inline">音效开</span>
         </button>
-        <button id="btn-export" class="comic-btn !bg-[#2ec995] !text-[#073324] px-3.5 py-2 text-xs sm:text-sm flex items-center gap-2" type="button">
-          <span>📸</span><span>导出街机选角卡</span>
+        <button id="btn-export" class="comic-btn !bg-[#2ec995] !text-[#073324] flex-1 sm:flex-none justify-center px-3.5 py-2 text-xs sm:text-sm flex items-center gap-1.5" type="button">
+          <span>📸</span><span>导出角色卡</span>
         </button>
       </div>
     </header>
@@ -392,7 +433,7 @@
             <button data-view="gallery" class="view-btn seg-btn" type="button" role="tab" aria-selected="false">🖼️ 原画参考</button>
             <button data-view="video" class="view-btn seg-btn" type="button" role="tab" aria-selected="false">🎬 运球视频</button>
           </div>
-          <span id="stage-status-chip" class="px-2.5 py-1 rounded-full text-[11px] font-black bg-[#141414] text-[#ffd83d] tracking-wide">
+          <span id="stage-status-chip" class="px-2.5 py-1 rounded-full text-[11px] font-black bg-[#141414] text-[#ffd83d] tracking-wide whitespace-nowrap shrink-0">
             ● 60FPS
           </span>
         </div>
@@ -603,7 +644,7 @@
             <button data-mode="dribble" class="mode-btn comic-btn active py-2 px-1 text-[11px] sm:text-xs" type="button">🏀 胯下运球</button>
             <button data-mode="idle" class="mode-btn comic-btn py-2 px-1 text-[11px] sm:text-xs" type="button">🎵 待机律动</button>
             <button data-mode="spin" class="mode-btn comic-btn py-2 px-1 text-[11px] sm:text-xs" type="button">🌀 指尖转球</button>
-            <button data-mode="slow" class="mode-btn comic-btn py-2 px-1 text-[11px] sm:text-xs tabular-nums" type="button">🐢 0.35x慢放</button>
+            <button data-mode="slow" class="mode-btn comic-btn py-2 px-1 text-[11px] sm:text-xs tabular-nums" type="button">🐢 慢放</button>
           </div>
 
           <div class="flex items-center gap-3 bg-[#fff6dc] rounded-xl px-3 py-2">

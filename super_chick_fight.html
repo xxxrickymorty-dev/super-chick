@@ -1,0 +1,2616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>SUPER CHICK 变装格斗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <style>
+    :root {
+      --ink-1: #141414;
+      --ink-2: #3d3830;
+      --ink-3: #685f51;
+      --surface: #fffdf8;
+      --yellow: #ffd83d;
+      --orange: #ff7a22;
+      --red: #ff3545;
+      --pink: #ff74c6;
+      --cyan: #48c9f8;
+      --mint: #2ec995;
+      --purple: #7c54e8;
+      --shadow-soft: 0 6px 18px rgba(20, 20, 20, 0.08), 0 2px 4px rgba(20, 20, 20, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Noto Sans SC', 'Fredoka', system-ui, -apple-system, sans-serif;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-1);
+      background-color: #e6f6ff;
+      background-image:
+        radial-gradient(rgba(20, 20, 20, 0.055) 1.4px, transparent 1.4px),
+        linear-gradient(128deg, #e0f5ff 0%, #e0f5ff 44%, #ffe0f1 44%, #ffe0f1 59%, #fff7e0 59%, #fff7e0 100%);
+      background-size: 20px 20px, 100% 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 14px 18px;
+      user-select: none;
+      overflow-x: hidden;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1080px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* 顶部栏 */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: var(--yellow);
+      border: 3px solid var(--ink-1);
+      box-shadow: 0 3px 0 var(--ink-1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+    .brand-sub {
+      margin-top: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-3);
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 2.5px solid var(--ink-1);
+      border-radius: 12px;
+      box-shadow: 0 3px 0 var(--ink-1);
+      background: #ffffff;
+      color: var(--ink-1);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 7px 12px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.14s ease;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 0 var(--ink-1);
+    }
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink-1);
+    }
+    .btn.primary { background: var(--yellow); }
+    .btn.accent { background: var(--pink); }
+    .btn.mint { background: var(--mint); color: #053324; }
+    .btn.dark { background: var(--ink-1); color: var(--yellow); }
+    .btn.active { background: var(--cyan); color: #073247; }
+
+    /* HUD 状态栏 */
+    .hud {
+      background: var(--surface);
+      border-radius: 18px;
+      box-shadow: var(--shadow-soft);
+      border-top: 4px solid var(--ink-1);
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+    .fighter-hud {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+    .fighter-hud.right {
+      align-items: flex-end;
+    }
+    .hud-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+    .fighter-hud.right .hud-head {
+      flex-direction: row-reverse;
+    }
+    .f-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .p-badge {
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 0.04em;
+    }
+    .p-badge.p1 { background: var(--red); }
+    .p-badge.p2 { background: #2563eb; }
+    .form-pill {
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      background: #f2ead8;
+      color: var(--ink-1);
+    }
+    .round-pips {
+      display: flex;
+      gap: 5px;
+    }
+    .pip {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--ink-1);
+      background: #ede6d6;
+    }
+    .pip.won {
+      background: var(--yellow);
+    }
+
+    .bar-wrap {
+      width: 100%;
+      height: 16px;
+      border-radius: 999px;
+      background: #2b2722;
+      border: 2.5px solid var(--ink-1);
+      position: relative;
+      overflow: hidden;
+    }
+    .bar-lag, .bar-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      transition: width 0.08s linear;
+    }
+    .bar-lag {
+      background: #ffcf5c;
+      transition: width 0.35s ease-out;
+    }
+    .fighter-hud.left .bar-lag,
+    .fighter-hud.left .bar-fill { left: 0; }
+    .fighter-hud.right .bar-lag,
+    .fighter-hud.right .bar-fill { right: 0; }
+    .hp-fill.p1 { background: linear-gradient(90deg, #ff3545, #ff7a22); }
+    .hp-fill.p2 { background: linear-gradient(270deg, #2563eb, #38bdf8); }
+
+    .sub-bars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+    .mini-track {
+      height: 7px;
+      border-radius: 999px;
+      background: #e9e0cc;
+      overflow: hidden;
+      position: relative;
+    }
+    .mini-fill {
+      position: absolute;
+      top: 0; bottom: 0;
+      border-radius: 999px;
+    }
+    .fighter-hud.left .mini-fill { left: 0; }
+    .fighter-hud.right .mini-fill { right: 0; }
+    .guard-fill { background: #38bdf8; }
+    .energy-fill { background: #f59e0b; }
+    .energy-fill.ready {
+      background: linear-gradient(90deg, #ffd83d, #ff74c6);
+      box-shadow: 0 0 8px rgba(255, 116, 198, 0.65);
+    }
+
+    .hud-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 72px;
+    }
+    .timer-box {
+      width: 58px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--ink-1);
+      color: var(--yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .round-label {
+      margin-top: 3px;
+      font-size: 10px;
+      font-weight: 900;
+      color: var(--ink-3);
+      letter-spacing: 0.06em;
+    }
+
+    /* 舞台容器 */
+    .arena-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1000 / 520;
+      border: 4.5px solid var(--ink-1);
+      border-radius: 24px;
+      box-shadow: 0 8px 0 var(--ink-1);
+      overflow: hidden;
+      background: #dcf8ff;
+    }
+    canvas#game-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* 底部虚拟街机键位 */
+    .controls-bar {
+      background: var(--surface);
+      border-radius: 18px;
+      box-shadow: var(--shadow-soft);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .pad-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .vkey {
+      position: relative;
+      overflow: hidden;
+      min-width: 58px;
+      height: 46px;
+      padding: 0 10px;
+      border: 2.5px solid var(--ink-1);
+      border-radius: 12px;
+      box-shadow: 0 3px 0 var(--ink-1);
+      background: #fff9ec;
+      color: var(--ink-1);
+      font-family: inherit;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.05;
+      touch-action: none;
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
+    }
+    .vkey:active, .vkey.pressed {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink-1);
+      background: var(--yellow);
+    }
+    .vkey .k-cap {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 11px;
+      color: var(--ink-3);
+    }
+    .vkey .k-name {
+      font-size: 12px;
+      margin-top: 1px;
+    }
+    .vkey.atk { background: #ffe4e6; }
+    .vkey.skill { background: #e0f2fe; }
+    .vkey.ult { background: #fef3c7; }
+    .vkey.trans { background: #f3e8ff; }
+    .vkey.trans.ready {
+      background: linear-gradient(135deg, #ffd83d, #ff74c6);
+      animation: pulseGlow 0.9s infinite alternate;
+    }
+    .vkey .cd-mask {
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 20, 20, 0.42);
+      transform-origin: bottom;
+      transform: scaleY(0);
+      pointer-events: none;
+    }
+    @keyframes pulseGlow {
+      from { box-shadow: 0 3px 0 var(--ink-1), 0 0 0 rgba(255, 116, 198, 0.2); }
+      to   { box-shadow: 0 3px 0 var(--ink-1), 0 0 14px rgba(255, 116, 198, 0.78); }
+    }
+
+    /* 整备/结算浮层 */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 20, 20, 0.62);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 20;
+    }
+    .overlay.hidden { display: none; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 820px;
+      max-height: 100%;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 4px solid var(--ink-1);
+      border-radius: 24px;
+      box-shadow: 0 10px 0 var(--ink-1);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .modal-head h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 900;
+    }
+    .prep-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 760px) {
+      .prep-grid { grid-template-columns: 1fr; }
+      .hud { grid-template-columns: 1fr auto 1fr; padding: 8px 10px; gap: 8px; }
+      .vkey { min-width: 48px; height: 42px; padding: 0 7px; }
+    }
+
+    .panel-soft {
+      background: #fff7e6;
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sec-label {
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--ink-3);
+      letter-spacing: 0.04em;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .form-choice {
+      border: 2px solid transparent;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(20, 20, 20, 0.06);
+      padding: 8px 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 12px;
+      color: var(--ink-1);
+      transition: all 0.12s ease;
+    }
+    .form-choice:hover { transform: translateY(-1px); }
+    .form-choice.selected {
+      border: 2.5px solid var(--ink-1);
+      background: var(--yellow);
+      box-shadow: 0 3px 0 var(--ink-1);
+    }
+    .form-choice .sub {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+
+    .gear-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    .gear-slot {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .gear-slot select {
+      border: 2px solid #dfd3b8;
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--ink-1);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 8px;
+      cursor: pointer;
+      outline: none;
+    }
+    .gear-slot select:focus {
+      border-color: var(--ink-1);
+    }
+
+    .stat-kv {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .kv-box {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 6px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-3);
+    }
+    .kv-box strong {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--ink-1);
+    }
+    .synergy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .synergy-pill.off {
+      background: #ede6d6;
+      color: var(--ink-3);
+    }
+
+    .start-btn {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: 900;
+      border: 3px solid var(--ink-1);
+      border-radius: 14px;
+      background: linear-gradient(90deg, #ffd83d, #ff8f22);
+      color: var(--ink-1);
+      box-shadow: 0 5px 0 var(--ink-1);
+      cursor: pointer;
+      font-family: 'Fredoka', 'Noto Sans SC', sans-serif;
+      letter-spacing: 0.04em;
+    }
+    .start-btn:hover { transform: translateY(-1px); }
+    .start-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink-1); }
+
+    .result-box {
+      text-align: center;
+      max-width: 420px;
+      gap: 12px;
+    }
+    .result-title {
+      font-family: 'Fredoka', 'Noto Sans SC', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.05;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- 顶部栏 -->
+    <header>
+      <div class="brand">
+        <div class="brand-icon">⚔️</div>
+        <div>
+          <h1>SUPER CHICK 变装格斗</h1>
+          <div class="brand-sub">6 槽位属性构筑 · 局内爆气变装 · 破防掉假发露光头</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a href="super_chick.html" class="btn">← 换装工坊</a>
+        <button id="btn-prep" class="btn primary" type="button">🎒 整备配装</button>
+        <button id="btn-hitbox" class="btn" type="button">Hitbox</button>
+        <button id="btn-sound" class="btn" type="button">🔊 音效开</button>
+      </div>
+    </header>
+
+    <!-- 街机 HUD -->
+    <div class="hud" aria-label="战斗状态栏">
+      <div class="fighter-hud left">
+        <div class="hud-head">
+          <div class="f-tag">
+            <span class="p-badge p1">P1</span>
+            <span id="p1-form-pill" class="form-pill">🏀 灌篮小鸡</span>
+          </div>
+          <div class="round-pips" id="p1-pips"><span class="pip"></span><span class="pip"></span></div>
+        </div>
+        <div class="bar-wrap">
+          <div id="p1-hp-lag" class="bar-lag" style="width:100%"></div>
+          <div id="p1-hp-fill" class="bar-fill hp-fill p1" style="width:100%"></div>
+        </div>
+        <div class="sub-bars">
+          <div class="mini-track" title="护甲"><div id="p1-guard" class="mini-fill guard-fill" style="width:100%"></div></div>
+          <div class="mini-track" title="变装/必杀能量"><div id="p1-energy" class="mini-fill energy-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div id="hud-timer" class="timer-box">99</div>
+        <div id="hud-round" class="round-label">ROUND 1</div>
+      </div>
+
+      <div class="fighter-hud right">
+        <div class="hud-head">
+          <div class="f-tag">
+            <span class="p-badge p2" id="p2-name-badge">AI</span>
+            <span id="p2-form-pill" class="form-pill">🚀 宇航员</span>
+          </div>
+          <div class="round-pips" id="p2-pips"><span class="pip"></span><span class="pip"></span></div>
+        </div>
+        <div class="bar-wrap">
+          <div id="p2-hp-lag" class="bar-lag" style="width:100%"></div>
+          <div id="p2-hp-fill" class="bar-fill hp-fill p2" style="width:100%"></div>
+        </div>
+        <div class="sub-bars">
+          <div class="mini-track" title="变装/必杀能量"><div id="p2-energy" class="mini-fill energy-fill" style="width:0%"></div></div>
+          <div class="mini-track" title="护甲"><div id="p2-guard" class="mini-fill guard-fill" style="width:100%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 战斗舞台 -->
+    <div class="arena-wrap">
+      <canvas id="game-canvas" width="1000" height="520"></canvas>
+
+      <!-- 战前整备与选角弹窗 -->
+      <div id="prep-overlay" class="overlay">
+        <div class="modal-card">
+          <div class="modal-head">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap">
+              <h2>🎮 战前整备 & 形态配置</h2>
+              <span id="studio-import-badge" class="synergy-pill" style="display:none; background:#d1fae5; color:#065f46">✅ 已导入工坊穿搭</span>
+            </div>
+            <span id="synergy-badge" class="synergy-pill">🔥 经典街头 完全体!</span>
+          </div>
+
+          <div class="prep-grid">
+            <!-- 左：主/副形态 + 6 槽位混搭 -->
+            <div class="panel-soft">
+              <div>
+                <div class="sec-label" style="margin-bottom:6px">主形态（开局出战）</div>
+                <div class="form-row" id="main-form-row"></div>
+              </div>
+              <div>
+                <div class="sec-label" style="margin-bottom:6px">副形态（能量 ≥ 50% 按 U/Space 瞬切 Burst）</div>
+                <div class="form-row" id="sub-form-row"></div>
+              </div>
+              <div>
+                <div class="sec-label" style="margin-bottom:6px">6 槽位战前微调（单件直接影响实战属性）</div>
+                <div class="gear-grid" id="gear-grid"></div>
+              </div>
+            </div>
+
+            <!-- 右：AI 难度 + 实时属性汇总 + 开战 -->
+            <div class="panel-soft" style="justify-content:space-between">
+              <div style="display:flex; flex-direction:column; gap:10px">
+                <div>
+                  <div class="sec-label" style="margin-bottom:6px">对手模式</div>
+                  <div class="form-row" id="ai-mode-row">
+                    <button type="button" data-ai="dummy" class="form-choice"><span>🎯</span><span>沙包木桩</span><span class="sub">练连招</span></button>
+                    <button type="button" data-ai="easy" class="form-choice selected"><span>🐤</span><span>简单 AI</span><span class="sub">休闲</span></button>
+                    <button type="button" data-ai="hard" class="form-choice"><span>🔥</span><span>挑战 AI</span><span class="sub">会变装</span></button>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="sec-label" style="margin-bottom:6px">当前主形态战力</div>
+                  <div class="stat-kv" id="stat-kv"></div>
+                </div>
+
+                <div style="background:#ffffff; border-radius:12px; padding:9px 11px; font-size:11px; line-height:1.65; color:var(--ink-2); font-weight:700">
+                  <div><strong style="color:var(--ink-1)">J</strong> 普攻 · <strong style="color:var(--ink-1)">K</strong> 特技 · <strong style="color:var(--ink-1)">L</strong> 必杀（耗60%）</div>
+                  <div><strong style="color:var(--ink-1)">U / Space</strong> 爆气变装（断连 + 清空 K 冷却）</div>
+                  <div><strong style="color:var(--ink-1)">破防彩蛋</strong> 护甲被打空会掉假发露光头，踩到即可捡回</div>
+                </div>
+              </div>
+
+              <button id="btn-start" class="start-btn" type="button">START FIGHT!</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 回合/结算弹窗 -->
+      <div id="result-overlay" class="overlay hidden">
+        <div class="modal-card result-box">
+          <div id="result-emoji" style="font-size:48px; line-height:1">🏆</div>
+          <h2 id="result-title" class="result-title">YOU WIN!</h2>
+          <div id="result-sub" style="font-size:13px; font-weight:700; color:var(--ink-2)"></div>
+          <div style="display:flex; gap:10px; justify-content:center; margin-top:4px">
+            <button id="btn-rematch" class="btn primary" type="button" style="padding:10px 18px; font-size:14px">↺ 再战一局</button>
+            <button id="btn-result-prep" class="btn" type="button" style="padding:10px 18px; font-size:14px">🎒 换装整备</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 底部虚拟键位（键盘提示 + 触控/鼠标可点） -->
+    <div class="controls-bar">
+      <div class="pad-group">
+        <button class="vkey" data-hold="left" type="button"><span class="k-cap">A</span><span class="k-name">左移</span></button>
+        <button class="vkey" data-hold="right" type="button"><span class="k-cap">D</span><span class="k-name">右移</span></button>
+        <button class="vkey" data-tap="jump" type="button"><span class="k-cap">W</span><span class="k-name">跳跃</span></button>
+        <button class="vkey" data-hold="guard" type="button"><span class="k-cap">S</span><span class="k-name">格挡</span></button>
+      </div>
+      <div class="pad-group">
+        <button class="vkey atk" data-tap="attack" type="button"><span class="k-cap">J</span><span class="k-name" id="lbl-j">连拍</span></button>
+        <button class="vkey skill" data-tap="skill" type="button"><div class="cd-mask" id="cd-k"></div><span class="k-cap">K</span><span class="k-name" id="lbl-k">穿裆突刺</span></button>
+        <button class="vkey ult" data-tap="ult" type="button"><div class="cd-mask" id="cd-l"></div><span class="k-cap">L</span><span class="k-name" id="lbl-l">欧洲步扣</span></button>
+        <button class="vkey trans" data-tap="transform" id="btn-vkey-trans" type="button"><span class="k-cap">U</span><span class="k-name">变装!</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. Web Audio API 街机格斗音效合成器
+    // =========================================================================
+    const SFX = (() => {
+      let ctx = null;
+      let enabled = true;
+      const ac = () => {
+        if (!enabled) return null;
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      };
+      function tone(freq, endFreq, dur, type = 'triangle', vol = 0.18) {
+        const c = ac(); if (!c) return;
+        const n = c.currentTime;
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(freq, n);
+        o.frequency.exponentialRampToValueAtTime(Math.max(24, endFreq), n + dur);
+        g.gain.setValueAtTime(0.001, n);
+        g.gain.linearRampToValueAtTime(vol, n + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.001, n + dur);
+        o.connect(g); g.connect(c.destination);
+        o.start(n); o.stop(n + dur + 0.02);
+      }
+      function noise(dur, vol = 0.14) {
+        const c = ac(); if (!c) return;
+        const n = c.currentTime;
+        const buf = c.createBuffer(1, Math.floor(c.sampleRate * dur), c.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
+        const src = c.createBufferSource(), g = c.createGain();
+        src.buffer = buf;
+        g.gain.setValueAtTime(vol, n);
+        g.gain.exponentialRampToValueAtTime(0.001, n + dur);
+        src.connect(g); g.connect(c.destination);
+        src.start(n);
+      }
+      return {
+        toggle() { enabled = !enabled; return enabled; },
+        whoosh() { noise(0.09, 0.08); tone(320, 120, 0.08, 'sine', 0.06); },
+        hitLight() { noise(0.07, 0.15); tone(220, 75, 0.08, 'square', 0.11); },
+        hitHeavy() { noise(0.14, 0.22); tone(165, 42, 0.16, 'sawtooth', 0.18); },
+        guard() { tone(980, 620, 0.08, 'triangle', 0.15); tone(460, 320, 0.08, 'square', 0.07); },
+        bounce() { tone(185, 52, 0.11, 'sine', 0.22); },
+        star() { tone(760, 1180, 0.09, 'triangle', 0.1); },
+        jet() { noise(0.22, 0.16); tone(140, 260, 0.18, 'sawtooth', 0.08); },
+        boing() { tone(240, 520, 0.12, 'sine', 0.18); tone(520, 210, 0.18, 'sine', 0.14); },
+        pickup() { tone(520, 880, 0.12, 'triangle', 0.14); },
+        transform() { noise(0.26, 0.22); tone(240, 920, 0.28, 'sawtooth', 0.15); },
+        breakArmor() { noise(0.24, 0.26); tone(620, 80, 0.24, 'square', 0.18); },
+        ko() { tone(190, 55, 0.55, 'sawtooth', 0.24); noise(0.4, 0.2); },
+        gong() { tone(280, 240, 0.45, 'triangle', 0.2); tone(420, 380, 0.35, 'sine', 0.12); },
+      };
+    })();
+
+    // =========================================================================
+    // 2. 形态、招式与 6 槽位战斗装备表
+    // =========================================================================
+    const FORMS = {
+      street: {
+        id: 'street', name: '灌篮小鸡', icon: '🏀', sub: '快攻/穿裆',
+        color: '#ff7a22', gravityMul: 1.0, maxJumps: 2,
+        labels: { j: '连拍抛球', k: '穿裆突刺', l: '欧洲步扣篮' },
+        skillCd: 2.3,
+        preset: { headwear: 'street_cap', hair: 'silver_middle', top: 'black_hoodie', necklace: 'dog_tag', bottom: 'grey_slacks', shoes: 'aj_red_white' },
+      },
+      space: {
+        id: 'space', name: '宇航员', icon: '🚀', sub: '低重力/滞空',
+        color: '#2563eb', gravityMul: 0.64, maxJumps: 2,
+        labels: { j: '等离子拳', k: '喷气冲刺', l: '陨石重压' },
+        skillCd: 2.5,
+        preset: { headwear: 'space', hair: 'tuft', top: 'space_suit', necklace: 'headphones', bottom: 'space_pants', shoes: 'space_boots' },
+      },
+      wizard: {
+        id: 'wizard', name: '魔法师', icon: '🧙', sub: '弹幕/法阵',
+        color: '#7c54e8', gravityMul: 0.88, maxJumps: 2,
+        labels: { j: '星星弹幕', k: '法杖挑飞', l: '星轨法阵' },
+        skillCd: 2.4,
+        preset: { headwear: 'wizard', hair: 'tuft', top: 'wizard_robe', necklace: 'none', bottom: 'wizard_pants', shoes: 'cyber_boots' },
+      },
+    };
+
+    const GEAR = {
+      headwear: [
+        { id: 'none', label: '无头饰', set: 'street', mod: { spd: 18 } },
+        { id: 'street_cap', label: '反戴星章帽', set: 'street', mod: { crit: 0.08, charge: 0.1 } },
+        { id: 'headband', label: '红白发带', set: 'street', mod: { spd: 20, crit: 0.05 } },
+        { id: 'chef', label: '厨师高帽', set: 'street', mod: { hp: 16, atk: 0.06 } },
+        { id: 'space', label: '宇航头盔', set: 'space', mod: { guard: 26, hp: 12 } },
+        { id: 'detective', label: '格纹猎鹿帽', set: 'street', mod: { crit: 0.09, cd: 0.06 } },
+        { id: 'dino_hood', label: '恐龙头套', set: 'space', mod: { hp: 28, guard: 12 } },
+        { id: 'cyber_visor', label: '霓虹耳机墨镜', set: 'wizard', mod: { spd: 24, crit: 0.08 } },
+        { id: 'cowboy', label: '荒野牛仔帽', set: 'street', mod: { atk: 0.09, guard: 10 } },
+        { id: 'grad', label: '金流苏学士帽', set: 'wizard', mod: { cd: 0.12, charge: 0.12 } },
+        { id: 'pirate', label: '骷髅海盗帽', set: 'street', mod: { atk: 0.12, hp: 10 } },
+        { id: 'wizard', label: '星月魔法帽', set: 'wizard', mod: { cd: 0.14, atk: 0.08 } },
+      ],
+      hair: [
+        { id: 'silver_middle', label: '银灰中分头', set: 'street', mod: { charge: 0.14, atk: 0.05 } },
+        { id: 'tuft', label: '经典呆毛', set: 'space', mod: { jump: 36 } },
+        { id: 'curly', label: '奶油卷毛', set: 'street', mod: { hp: 14, guard: 8 } },
+        { id: 'spiky', label: '街头炸毛', set: 'wizard', mod: { atk: 0.09, crit: 0.05 } },
+      ],
+      top: [
+        { id: 'black_hoodie', label: '黑卫衣白背带', set: 'street', mod: { hp: 20, atk: 0.08 } },
+        { id: 'white_tee', label: '极简白短袖T', set: 'street', mod: { spd: 18, cd: 0.06 } },
+        { id: 'jersey07', label: '红白07号球衣', set: 'street', mod: { atk: 0.12, spd: 20 } },
+        { id: 'chef_coat', label: '白色厨师服', set: 'street', mod: { hp: 24, guard: 10 } },
+        { id: 'space_suit', label: '白色宇航服', set: 'space', mod: { hp: 32, guard: 16 } },
+        { id: 'detective_cape', label: '格纹侦探风衣', set: 'wizard', mod: { crit: 0.08, cd: 0.08 } },
+        { id: 'dino_suit', label: '恐龙连体衣', set: 'space', mod: { hp: 36, atk: 0.06 } },
+        { id: 'cyber_jacket', label: '赛博霓虹夹克', set: 'wizard', mod: { spd: 26, atk: 0.1 } },
+        { id: 'cowboy_vest', label: '牛仔警长马甲', set: 'street', mod: { atk: 0.12, guard: 12 } },
+        { id: 'grad_robe', label: '红边学士袍', set: 'wizard', mod: { charge: 0.16, hp: 16 } },
+        { id: 'pirate_vest', label: '海盗条纹马甲', set: 'street', mod: { atk: 0.14, hp: 14 } },
+        { id: 'wizard_robe', label: '星月魔法斗篷', set: 'wizard', mod: { atk: 0.16, charge: 0.1 } },
+      ],
+      necklace: [
+        { id: 'dog_tag', label: '银色吊牌', set: 'street', mod: { crit: 0.09, charge: 0.16 } },
+        { id: 'none', label: '无项链', set: 'wizard', mod: { cd: 0.08, spd: 10 } },
+        { id: 'headphones', label: '青星耳机', set: 'space', mod: { spd: 26, guard: 8 } },
+        { id: 'red_scarf', label: '厨神红领巾', set: 'street', mod: { hp: 12, atk: 0.06 } },
+        { id: 'paisley_bandana', label: '牛仔红方巾', set: 'street', mod: { atk: 0.08, crit: 0.05 } },
+        { id: 'stripe_scarf', label: '海盗条纹巾', set: 'street', mod: { guard: 10, hp: 10 } },
+        { id: 'gold_chain', label: '街头粗金链', set: 'street', mod: { crit: 0.1, charge: 0.14 } },
+      ],
+      bottom: [
+        { id: 'grey_slacks', label: '灰西装长裤', set: 'street', mod: { guard: 14, hp: 10 } },
+        { id: 'denim_overalls', label: '蓝色牛仔背带裤', set: 'street', mod: { hp: 20, guard: 12 } },
+        { id: 'black_overalls', label: '黑机能背带裤', set: 'street', mod: { spd: 18, atk: 0.08 } },
+        { id: 'red_shorts', label: '红白球场短裤', set: 'street', mod: { spd: 28, jump: 24 } },
+        { id: 'space_pants', label: '白色宇航裤', set: 'space', mod: { jump: 28, guard: 10 } },
+        { id: 'detective_pants', label: '棕色格纹长裤', set: 'wizard', mod: { cd: 0.06, guard: 10 } },
+        { id: 'dino_pants', label: '绿色恐龙裤', set: 'space', mod: { hp: 22, guard: 12 } },
+        { id: 'cyber_pants', label: '赛博机能长裤', set: 'wizard', mod: { spd: 22, crit: 0.05 } },
+        { id: 'cowboy_jeans', label: '复古牛仔裤', set: 'street', mod: { hp: 16, atk: 0.06 } },
+        { id: 'pirate_pants', label: '暗灰海盗裤', set: 'street', mod: { guard: 14, atk: 0.06 } },
+        { id: 'wizard_pants', label: '星空紫长裤', set: 'wizard', mod: { atk: 0.1, charge: 0.1 } },
+      ],
+      shoes: [
+        { id: 'black_leather', label: '黑厚底皮鞋', set: 'street', mod: { atk: 0.14 } },
+        { id: 'aj_red_white', label: '红白高帮球鞋', set: 'street', mod: { spd: 44, jump: 38 } },
+        { id: 'duck_yellow', label: '亮黄复古板鞋', set: 'space', mod: { spd: 24, jump: 26 } },
+        { id: 'space_boots', label: '银白宇航靴', set: 'space', mod: { jump: 42, guard: 10 } },
+        { id: 'cyber_boots', label: '电光机能靴', set: 'wizard', mod: { spd: 36, cd: 0.08 } },
+        { id: 'cowboy_boots', label: '棕色牛仔短靴', set: 'street', mod: { atk: 0.1, guard: 8 } },
+        { id: 'pirate_boots', label: '船长长靴', set: 'street', mod: { guard: 12, hp: 12 } },
+      ],
+    };
+
+    const SLOT_CN = { headwear: '头饰', hair: '发型', top: '衣服', necklace: '项链', bottom: '裤子', shoes: '鞋子' };
+
+    function computeBuildStats(formId, equip) {
+      let hp = 180;
+      let guard = 70;
+      let spd = 250;
+      let jump = 515;
+      let atk = 1.0;
+      let crit = 0.06;
+      let charge = 1.0;
+      let cdMul = 1.0;
+      const setCount = {};
+
+      Object.keys(GEAR).forEach((slot) => {
+        const item = GEAR[slot].find((g) => g.id === equip[slot]) || GEAR[slot][0];
+        const m = item.mod || {};
+        hp += m.hp || 0;
+        guard += m.guard || 0;
+        spd += m.spd || 0;
+        jump += m.jump || 0;
+        atk += m.atk || 0;
+        crit += m.crit || 0;
+        charge += m.charge || 0;
+        cdMul -= m.cd || 0;
+        setCount[item.set] = (setCount[item.set] || 0) + 1;
+      });
+
+      const fullSet = (setCount[formId] || 0) >= 3;
+      if (fullSet) {
+        atk += 0.12;
+        charge += 0.12;
+      }
+
+      return {
+        maxHp: Math.round(hp),
+        maxGuard: Math.round(guard),
+        spd: Math.round(spd),
+        jump: Math.round(jump),
+        atk: Number(atk.toFixed(2)),
+        crit: Math.min(0.45, crit),
+        charge: Number(charge.toFixed(2)),
+        cdMul: Math.max(0.65, cdMul),
+        fullSet,
+        setPieces: setCount[formId] || 0,
+      };
+    }
+
+    // =========================================================================
+    // 3. 全局配置 & 战前整备 UI
+    // =========================================================================
+    const prep = {
+      mainForm: 'street',
+      subForm: 'space',
+      aiMode: 'easy', // dummy | easy | hard
+      equip: { ...FORMS.street.preset },
+      showHitbox: false,
+    };
+
+    const canvas = document.getElementById('game-canvas');
+    const ctx = canvas.getContext('2d');
+    const W = 1000;
+    const H = 520;
+    const FLOOR_Y = 442;
+    const ARENA_L = 56;
+    const ARENA_R = 944;
+
+    function renderPrepUI() {
+      const makeFormRow = (containerId, activeId, onPick) => {
+        const el = document.getElementById(containerId);
+        el.innerHTML = Object.values(FORMS).map((f) => `
+          <button type="button" data-f="${f.id}" class="form-choice ${activeId === f.id ? 'selected' : ''}">
+            <span style="font-size:18px">${f.icon}</span>
+            <span>${f.name}</span>
+            <span class="sub">${f.sub}</span>
+          </button>
+        `).join('');
+        el.querySelectorAll('button').forEach((b) => {
+          b.onclick = () => onPick(b.dataset.f);
+        });
+      };
+
+      makeFormRow('main-form-row', prep.mainForm, (fid) => {
+        prep.mainForm = fid;
+        prep.equip = { ...FORMS[fid].preset };
+        if (prep.subForm === fid) {
+          prep.subForm = fid === 'street' ? 'space' : 'street';
+        }
+        renderPrepUI();
+      });
+
+      makeFormRow('sub-form-row', prep.subForm, (fid) => {
+        prep.subForm = fid;
+        renderPrepUI();
+      });
+
+      const gg = document.getElementById('gear-grid');
+      gg.innerHTML = Object.keys(GEAR).map((slot) => `
+        <div class="gear-slot">
+          <span class="sec-label">${SLOT_CN[slot]}</span>
+          <select data-slot="${slot}">
+            ${GEAR[slot].map((g) => `<option value="${g.id}" ${prep.equip[slot] === g.id ? 'selected' : ''}>${g.label}</option>`).join('')}
+          </select>
+        </div>
+      `).join('');
+      gg.querySelectorAll('select').forEach((sel) => {
+        sel.onchange = () => {
+          prep.equip[sel.dataset.slot] = sel.value;
+          renderPrepStats();
+        };
+      });
+
+      document.querySelectorAll('#ai-mode-row button').forEach((b) => {
+        b.classList.toggle('selected', b.dataset.ai === prep.aiMode);
+        b.onclick = () => {
+          prep.aiMode = b.dataset.ai;
+          renderPrepUI();
+        };
+      });
+
+      renderPrepStats();
+    }
+
+    function renderPrepStats() {
+      const s = computeBuildStats(prep.mainForm, prep.equip);
+      document.getElementById('stat-kv').innerHTML = `
+        <div class="kv-box"><span>HP</span><strong>${s.maxHp}</strong></div>
+        <div class="kv-box"><span>护甲</span><strong>${s.maxGuard}</strong></div>
+        <div class="kv-box"><span>移速</span><strong>${s.spd}</strong></div>
+        <div class="kv-box"><span>攻击</span><strong>${Math.round(s.atk * 100)}%</strong></div>
+        <div class="kv-box"><span>暴击</span><strong>${Math.round(s.crit * 100)}%</strong></div>
+        <div class="kv-box"><span>集气</span><strong>${Math.round(s.charge * 100)}%</strong></div>
+      `;
+      const badge = document.getElementById('synergy-badge');
+      const fm = FORMS[prep.mainForm];
+      if (s.fullSet) {
+        badge.className = 'synergy-pill';
+        badge.textContent = `${fm.icon} ${fm.name} 完全体 (${s.setPieces}件)`;
+      } else {
+        badge.className = 'synergy-pill off';
+        badge.textContent = `混搭 (${s.setPieces}/3 激活完全体)`;
+      }
+    }
+
+    // =========================================================================
+    // 4. 战斗核心数据结构
+    // =========================================================================
+    let gamePhase = 'prep'; // prep | intro | fight | ko | matchEnd
+    let phaseTimer = 0;
+    let roundNum = 1;
+    let roundTime = 99;
+    let p1Wins = 0;
+    let p2Wins = 0;
+    let hitstop = 0;
+    let shakeMag = 0;
+    let simTime = 0;
+    let bannerText = '';
+    let bannerColor = '#ffd83d';
+    let bannerTimer = 0;
+
+    let projectiles = [];
+    let hazards = []; // 星轨法阵等地面延迟攻击
+    let pickups = []; // 掉落的假发/帽子
+    let particles = [];
+    let popTexts = [];
+    let shockwaves = [];
+
+    let p1 = null;
+    let p2 = null;
+
+    function createFighter(isP1, formId, equip, subFormId) {
+      const stats = computeBuildStats(formId, equip);
+      return {
+        isP1,
+        form: formId,
+        subForm: subFormId,
+        equip: { ...equip },
+        altEquip: { ...FORMS[subFormId].preset },
+        stats,
+        x: isP1 ? 250 : 750,
+        y: FLOOR_Y,
+        vx: 0,
+        vy: 0,
+        facing: isP1 ? 1 : -1,
+        hp: stats.maxHp,
+        hpLag: stats.maxHp,
+        guard: stats.maxGuard,
+        energy: stats.fullSet ? 25 : 15,
+        jumpsLeft: FORMS[formId].maxJumps,
+        grounded: true,
+        state: 'idle', // idle | run | jump | guard | attack | skill | ult | hurt | broken | transform | ko
+        stateT: 0,
+        stateDur: 0,
+        comboStep: 0,
+        comboWindow: 0,
+        hitCount: 0,
+        hitDisplayTimer: 0,
+        hitDealt: false,
+        activeHitbox: null,
+        skillCd: 0,
+        ultCd: 0,
+        invuln: 0,
+        flash: 0,
+        wigLost: false,
+        lostPart: null, // 'hair' | 'headwear'
+        guardHold: false,
+        animT: 0,
+        squashX: 1,
+        squashY: 1,
+        spinAngle: 0,
+        aiTimer: 0.4,
+        aiIntent: 'approach',
+        buffTimer: 0,
+      };
+    }
+
+    function applyFormToFighter(f, newFormId, newEquip) {
+      f.form = newFormId;
+      f.equip = { ...newEquip };
+      const ratioHp = f.hp / f.stats.maxHp;
+      f.stats = computeBuildStats(newFormId, newEquip);
+      f.hp = Math.max(1, Math.min(f.stats.maxHp, Math.round(ratioHp * f.stats.maxHp)));
+      f.hpLag = f.hp;
+      f.guard = Math.min(f.stats.maxGuard, f.guard + 20);
+      f.jumpsLeft = FORMS[newFormId].maxJumps;
+    }
+
+    function startMatch() {
+      roundNum = 1;
+      p1Wins = 0;
+      p2Wins = 0;
+      document.getElementById('prep-overlay').classList.add('hidden');
+      document.getElementById('result-overlay').classList.add('hidden');
+      startRound();
+    }
+
+    function startRound() {
+      const aiMain = prep.aiMode === 'dummy' ? 'street' : (prep.mainForm === 'space' ? 'wizard' : 'space');
+      const aiSub = aiMain === 'space' ? 'street' : 'wizard';
+
+      p1 = createFighter(true, prep.mainForm, prep.equip, prep.subForm);
+      p2 = createFighter(false, aiMain, FORMS[aiMain].preset, aiSub);
+
+      if (prep.aiMode === 'hard') {
+        p2.stats.maxHp = Math.round(p2.stats.maxHp * 1.15);
+        p2.hp = p2.hpLag = p2.stats.maxHp;
+      }
+
+      projectiles = [];
+      hazards = [];
+      pickups = [];
+      particles = [];
+      popTexts = [];
+      shockwaves = [];
+      roundTime = 99;
+      hitstop = 0;
+      shakeMag = 0;
+      gamePhase = 'intro';
+      phaseTimer = 1.05;
+      showBanner(`ROUND ${roundNum}`, '#ffd83d', 0.95);
+      SFX.gong();
+      syncHudLabels();
+    }
+
+    function showBanner(text, color = '#ffd83d', dur = 0.85) {
+      bannerText = text;
+      bannerColor = color;
+      bannerTimer = dur;
+    }
+
+    function spawnPop(x, y, text, color = '#ffd83d', size = 24) {
+      popTexts.push({ x, y, text, color, size, vy: -58, life: 0, maxLife: 0.65 });
+    }
+
+    function spawnParticles(x, y, count, color, speed = 170, gravity = 320, size = 7) {
+      for (let i = 0; i < count; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const s = speed * (0.35 + Math.random() * 0.8);
+        particles.push({
+          x, y,
+          vx: Math.cos(a) * s,
+          vy: Math.sin(a) * s - 40,
+          r: size * (0.6 + Math.random() * 0.7),
+          color,
+          gravity,
+          life: 0,
+          maxLife: 0.25 + Math.random() * 0.25,
+        });
+      }
+    }
+
+    function spawnShockwave(x, y, color = '#ffd83d', maxR = 120) {
+      shockwaves.push({ x, y, r: 16, maxR, color, life: 0, maxLife: 0.34 });
+    }
+
+    // 掉假发/头饰彩蛋！
+    function knockOffWig(victim, dir) {
+      if (victim.wigLost) return;
+      const hasHat = victim.equip.headwear && victim.equip.headwear !== 'none';
+      const partType = hasHat ? 'headwear' : 'hair';
+      const partId = victim.equip[partType];
+      victim.wigLost = true;
+      victim.lostPart = { type: partType, id: partId };
+      pickups.push({
+        ownerIsP1: victim.isP1,
+        type: partType,
+        id: partId,
+        x: victim.x,
+        y: victim.y - 108,
+        vx: dir * (160 + Math.random() * 90),
+        vy: -360,
+        rot: 0,
+        vrot: dir * 11,
+        grounded: false,
+      });
+      SFX.boing();
+      spawnPop(victim.x, victim.y - 145, '掉假发啦!', '#ff74c6', 24);
+    }
+
+    // =========================================================================
+    // 5. 输入系统（键盘 + 虚拟按钮）
+    // =========================================================================
+    const keys = { left: false, right: false, guard: false };
+    const queuedActions = [];
+
+    const KEY_MAP = {
+      KeyA: 'left', ArrowLeft: 'left',
+      KeyD: 'right', ArrowRight: 'right',
+      KeyS: 'guard', ArrowDown: 'guard',
+    };
+    const TAP_MAP = {
+      KeyW: 'jump', ArrowUp: 'jump',
+      KeyJ: 'attack',
+      KeyK: 'skill',
+      KeyL: 'ult',
+      KeyU: 'transform', Space: 'transform',
+    };
+
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && gamePhase === 'fight') e.preventDefault();
+      if (KEY_MAP[e.code]) {
+        keys[KEY_MAP[e.code]] = true;
+        return;
+      }
+      if (TAP_MAP[e.code] && !e.repeat) {
+        if (gamePhase === 'fight') queuedActions.push(TAP_MAP[e.code]);
+      }
+    });
+    window.addEventListener('keyup', (e) => {
+      if (KEY_MAP[e.code]) keys[KEY_MAP[e.code]] = false;
+    });
+
+    document.querySelectorAll('[data-hold]').forEach((btn) => {
+      const k = btn.dataset.hold;
+      const down = (e) => { e.preventDefault(); keys[k] = true; btn.classList.add('pressed'); };
+      const up = () => { keys[k] = false; btn.classList.remove('pressed'); };
+      btn.addEventListener('pointerdown', down);
+      btn.addEventListener('pointerup', up);
+      btn.addEventListener('pointerleave', up);
+      btn.addEventListener('pointercancel', up);
+    });
+    document.querySelectorAll('[data-tap]').forEach((btn) => {
+      btn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        if (gamePhase === 'fight') queuedActions.push(btn.dataset.tap);
+      });
+    });
+
+    // =========================================================================
+    // 6. 招式触发与命中判定
+    // =========================================================================
+    function triggerAction(f, opp, action) {
+      if (f.state === 'ko' || f.state === 'broken') return;
+
+      // 一键变装 Burst：可在普攻/受击中强行触发断连！
+      if (action === 'transform') {
+        if (f.energy < 50 || f.state === 'transform') return;
+        f.energy -= 50;
+        const nextForm = f.subForm;
+        const prevForm = f.form;
+        const nextEquip = { ...f.altEquip };
+        f.altEquip = { ...f.equip };
+        f.subForm = prevForm;
+        applyFormToFighter(f, nextForm, nextEquip);
+        f.state = 'transform';
+        f.stateT = 0;
+        f.stateDur = 0.42;
+        f.invuln = 0.55;
+        f.skillCd = 0; // 重置特技 CD
+        f.activeHitbox = null;
+        f.squashX = 1.24;
+        f.squashY = 0.78;
+        SFX.transform();
+        spawnParticles(f.x, f.y - 60, 22, '#ffffff', 250, 120, 12);
+        spawnParticles(f.x, f.y - 60, 10, FORMS[nextForm].color, 270, 80, 9);
+        spawnShockwave(f.x, f.y - 55, FORMS[nextForm].color, 170);
+        spawnPop(f.x, f.y - 148, `${FORMS[nextForm].icon} 变身!`, '#ffd83d', 28);
+        shakeMag = Math.max(shakeMag, 9);
+
+        // Burst 弹开附近对手断连
+        const dist = Math.hypot(opp.x - f.x, opp.y - f.y);
+        if (dist < 175 && opp.state !== 'ko') {
+          const pushDir = opp.x >= f.x ? 1 : -1;
+          opp.vx = pushDir * 390;
+          opp.vy = -260;
+          opp.grounded = false;
+          opp.state = 'hurt';
+          opp.stateT = 0;
+          opp.stateDur = 0.34;
+          opp.activeHitbox = null;
+          spawnPop(opp.x, opp.y - 120, 'BREAK!', '#5ed7ff', 22);
+        }
+        if (f.isP1) syncHudLabels();
+        return;
+      }
+
+      if (f.state === 'hurt' || f.state === 'transform') return;
+
+      // 跳跃 / 二段跳
+      if (action === 'jump') {
+        if (f.jumpsLeft > 0 && !['attack', 'skill', 'ult'].includes(f.state)) {
+          const isDouble = f.jumpsLeft < FORMS[f.form].maxJumps;
+          f.vy = -(f.stats.jump * (isDouble ? 0.92 : 1));
+          f.grounded = false;
+          f.jumpsLeft--;
+          f.squashX = 0.84;
+          f.squashY = 1.2;
+          SFX.whoosh();
+          spawnParticles(f.x, f.y - 6, isDouble ? 10 : 6, isDouble ? '#5ed7ff' : '#ffffff', 120, 80, 6);
+        }
+        return;
+      }
+
+      if (['attack', 'skill', 'ult'].includes(f.state)) return;
+      f.facing = opp.x >= f.x ? 1 : -1;
+      f.hitDealt = false;
+      f.stateT = 0;
+
+      // J 普攻
+      if (action === 'attack') {
+        f.comboStep = f.comboWindow > 0 ? (f.comboStep % 3) + 1 : 1;
+        f.comboWindow = 0.65;
+        f.state = 'attack';
+        if (f.form === 'wizard') {
+          f.stateDur = 0.24;
+          const spd = 560;
+          projectiles.push({
+            ownerIsP1: f.isP1, kind: 'star',
+            x: f.x + f.facing * 42, y: f.y - 66,
+            vx: f.facing * spd, vy: (f.comboStep - 2) * 32,
+            r: 15, dmg: 10 * f.stats.atk, guardDmg: 8,
+            knockX: 140, knockY: -130, life: 0, maxLife: 1.5, rot: 0,
+          });
+          SFX.star();
+          spawnParticles(f.x + f.facing * 44, f.y - 66, 5, '#ffd83d', 120, 0, 5);
+        } else if (f.form === 'space') {
+          f.stateDur = 0.26;
+          f.vx = f.facing * (f.comboStep === 3 ? 260 : 120);
+          f.activeHitbox = {
+            ox: 48, oy: -64, w: 68, h: 60,
+            dmg: (f.comboStep === 3 ? 16 : 10) * f.stats.atk,
+            guardDmg: f.comboStep === 3 ? 18 : 9,
+            knockX: f.comboStep === 3 ? 320 : 120,
+            knockY: f.comboStep === 3 ? -260 : -80,
+            heavy: f.comboStep === 3,
+            start: 0.06, end: 0.19,
+          };
+          SFX.whoosh();
+        } else {
+          // 灌篮小鸡 3段拍球连击（第3段甩出小篮球！）
+          f.stateDur = f.comboStep === 3 ? 0.34 : 0.25;
+          f.vx = f.facing * (f.comboStep === 3 ? 180 : 130);
+          if (f.comboStep === 3) {
+            projectiles.push({
+              ownerIsP1: f.isP1, kind: 'ball',
+              x: f.x + f.facing * 46, y: f.y - 58,
+              vx: f.facing * 460, vy: -90,
+              r: 20, dmg: 15 * f.stats.atk, guardDmg: 16,
+              knockX: 250, knockY: -220, life: 0, maxLife: 1.2, rot: 0, heavy: true,
+            });
+            SFX.bounce();
+          } else {
+            f.activeHitbox = {
+              ox: 48, oy: -58, w: 68, h: 64,
+              dmg: 10 * f.stats.atk, guardDmg: 9,
+              knockX: 110, knockY: -60, heavy: false,
+              start: 0.06, end: 0.18,
+            };
+            SFX.whoosh();
+          }
+        }
+        return;
+      }
+
+      // K 特技
+      if (action === 'skill') {
+        if (f.skillCd > 0) return;
+        f.skillCd = FORMS[f.form].skillCd * f.stats.cdMul;
+        f.state = 'skill';
+        if (f.form === 'street') {
+          // 胯下运球穿裆滑步
+          f.stateDur = 0.38;
+          f.invuln = 0.2;
+          f.vx = f.facing * 520;
+          f.activeHitbox = {
+            ox: 20, oy: -50, w: 78, h: 72,
+            dmg: 18 * f.stats.atk, guardDmg: 18,
+            knockX: 240, knockY: -260, heavy: true, label: 'CROSS!',
+            start: 0.04, end: 0.3,
+          };
+          SFX.bounce();
+          spawnParticles(f.x, f.y - 24, 10, '#ffffff', 160, 120, 7);
+        } else if (f.form === 'space') {
+          // 喷气推进冲刺
+          f.stateDur = 0.36;
+          f.vx = f.facing * 560;
+          f.vy = Math.min(f.vy, -120);
+          f.grounded = false;
+          f.activeHitbox = {
+            ox: 34, oy: -62, w: 76, h: 70,
+            dmg: 19 * f.stats.atk, guardDmg: 22,
+            knockX: 330, knockY: -210, heavy: true, label: 'BOOST!',
+            start: 0.05, end: 0.32,
+          };
+          SFX.jet();
+        } else {
+          // 法杖挑飞
+          f.stateDur = 0.34;
+          f.vx = f.facing * 150;
+          f.activeHitbox = {
+            ox: 46, oy: -78, w: 76, h: 108,
+            dmg: 17 * f.stats.atk, guardDmg: 18,
+            knockX: 110, knockY: -470, heavy: true, label: 'LIFT!',
+            start: 0.08, end: 0.25,
+          };
+          SFX.star();
+          spawnParticles(f.x + f.facing * 44, f.y - 78, 12, '#c084fc', 180, -20, 6);
+        }
+        return;
+      }
+
+      // L 必杀技（耗能 60）
+      if (action === 'ult') {
+        if (f.energy < 60) {
+          spawnPop(f.x, f.y - 120, '能量不足', '#94a3b8', 16);
+          return;
+        }
+        f.energy -= 60;
+        f.state = 'ult';
+        f.invuln = 0.25;
+        const mul = f.stats.fullSet ? 1.22 : 1.0;
+
+        if (f.form === 'street') {
+          // 极限欧洲步扣篮
+          f.stateDur = 0.72;
+          f.vx = f.facing * 260;
+          f.vy = -520;
+          f.grounded = false;
+          SFX.whoosh();
+          spawnPop(f.x, f.y - 140, '欧洲步扣篮!', '#ffd83d', 26);
+        } else if (f.form === 'space') {
+          // 月球漫步陨石砸
+          f.stateDur = 0.85;
+          f.vx = Math.sign(opp.x - f.x || f.facing) * 280;
+          f.vy = -580;
+          f.grounded = false;
+          SFX.jet();
+          spawnPop(f.x, f.y - 140, '陨石重压!', '#5ed7ff', 26);
+        } else {
+          // 星轨法阵
+          f.stateDur = 0.45;
+          const tx = Math.max(ARENA_L + 40, Math.min(ARENA_R - 40, opp.x));
+          hazards.push({
+            ownerIsP1: f.isP1, kind: 'sigil',
+            x: tx, y: FLOOR_Y, r: f.stats.fullSet ? 115 : 95,
+            timer: 0.48, triggered: false,
+            dmg: 38 * f.stats.atk * mul, guardDmg: 42,
+            life: 0, maxLife: 0.85,
+          });
+          SFX.star();
+          spawnPop(f.x, f.y - 140, '星轨法阵!', '#c084fc', 26);
+        }
+      }
+    }
+
+    function applyHit(attacker, victim, spec, fromX = null) {
+      if (victim.invuln > 0 || victim.state === 'ko') return false;
+      const dir = fromX !== null ? (victim.x >= fromX ? 1 : -1) : attacker.facing;
+      const rawDmg = spec.dmg * (attacker.wigLost ? 0.88 : 1);
+      const isCrit = Math.random() < attacker.stats.crit;
+      const dmg = Math.round(rawDmg * (isCrit ? 1.4 : 1));
+
+      // 格挡判定
+      const guarding = victim.guardHold && victim.grounded && ['idle', 'run', 'guard'].includes(victim.state) && (victim.facing !== dir);
+      if (guarding) {
+        const chip = Math.max(1, Math.round(dmg * 0.25));
+        victim.hp = Math.max(0, victim.hp - chip);
+        victim.guard = Math.max(0, victim.guard - (spec.guardDmg || 12));
+        victim.vx = dir * 130;
+        victim.flash = 0.05;
+        attacker.energy = Math.min(100, attacker.energy + 6 * attacker.stats.charge);
+        victim.energy = Math.min(100, victim.energy + 4 * victim.stats.charge);
+        hitstop = 0.032;
+        SFX.guard();
+        spawnParticles(victim.x - dir * 18, victim.y - 68, 7, '#5ed7ff', 190, 200, 5);
+        spawnPop(victim.x, victim.y - 125, 'GUARD!', '#5ed7ff', 20);
+
+        // 护甲归零 → BREAK + 掉假发！
+        if (victim.guard <= 0) {
+          victim.state = 'broken';
+          victim.stateT = 0;
+          victim.stateDur = 0.88;
+          victim.guard = victim.stats.maxGuard * 0.45;
+          hitstop = 0.09;
+          shakeMag = Math.max(shakeMag, 12);
+          SFX.breakArmor();
+          spawnPop(victim.x, victim.y - 150, 'BREAK!', '#ff3545', 30);
+          knockOffWig(victim, dir);
+        }
+        return true;
+      }
+
+      // 实打实命中
+      victim.hp = Math.max(0, victim.hp - dmg);
+      victim.vx = dir * (spec.knockX || 150);
+      victim.vy = spec.knockY !== undefined ? spec.knockY : -120;
+      if (victim.vy < -40) victim.grounded = false;
+      victim.state = 'hurt';
+      victim.stateT = 0;
+      victim.stateDur = spec.heavy ? 0.36 : 0.22;
+      victim.activeHitbox = null;
+      victim.flash = 0.09;
+      victim.squashX = 0.78;
+      victim.squashY = 1.24;
+
+      attacker.hitCount++;
+      attacker.hitDisplayTimer = 1.5;
+      attacker.energy = Math.min(100, attacker.energy + (spec.heavy ? 12 : 8) * attacker.stats.charge);
+      victim.energy = Math.min(100, victim.energy + 6 * victim.stats.charge);
+
+      hitstop = spec.heavy ? 0.068 : 0.036;
+      shakeMag = Math.max(shakeMag, spec.heavy ? 10 : 4.5);
+      if (spec.heavy) SFX.hitHeavy(); else SFX.hitLight();
+
+      spawnParticles(victim.x, victim.y - 68, spec.heavy ? 14 : 7, isCrit ? '#ffd83d' : '#ff74c6', spec.heavy ? 240 : 170, 220, spec.heavy ? 8 : 6);
+      const label = spec.label || (isCrit ? `CRIT ${dmg}!` : (spec.heavy ? 'BAM!' : `${dmg}`));
+      spawnPop(victim.x, victim.y - 122, label, isCrit ? '#ffd83d' : (spec.heavy ? '#ff7a22' : '#ffffff'), spec.heavy || isCrit ? 26 : 20);
+
+      // 重击有概率打掉假发！
+      if (spec.heavy && !victim.wigLost && (spec.forceWig || Math.random() < 0.32 || victim.hp < victim.stats.maxHp * 0.45)) {
+        knockOffWig(victim, dir);
+      }
+
+      // 木桩自动回血方便无限练连招
+      if (!victim.isP1 && prep.aiMode === 'dummy' && victim.hp < victim.stats.maxHp * 0.15) {
+        victim.hp = victim.hpLag = victim.stats.maxHp;
+        spawnPop(victim.x, victim.y - 150, '木桩回满!', '#2ec995', 18);
+      }
+
+      return true;
+    }
+
+    // =========================================================================
+    // 7. AI 决策机
+    // =========================================================================
+    function updateAI(f, opp, dt) {
+      if (prep.aiMode === 'dummy' || gamePhase !== 'fight') {
+        f.guardHold = false;
+        return;
+      }
+      f.aiTimer -= dt;
+      const dist = Math.abs(opp.x - f.x);
+      const dirToOpp = opp.x >= f.x ? 1 : -1;
+      const hard = prep.aiMode === 'hard';
+
+      // 如果自己掉假发且就在附近，优先捡回！
+      const myWig = pickups.find((p) => p.ownerIsP1 === f.isP1 && p.grounded);
+      if (myWig && Math.abs(myWig.x - f.x) < 220 && f.state === 'idle' || (myWig && Math.abs(myWig.x - f.x) < 160 && f.state === 'run')) {
+        const wd = myWig.x >= f.x ? 1 : -1;
+        f.vx = wd * f.stats.spd * 0.9;
+        f.facing = wd;
+        f.state = 'run';
+        return;
+      }
+
+      // 被压制时挑战 AI 会爆气变装断连！
+      if (hard && f.state === 'hurt' && f.energy >= 50 && Math.random() < 0.08) {
+        triggerAction(f, opp, 'transform');
+        return;
+      }
+
+      if (f.aiTimer <= 0) {
+        f.aiTimer = hard ? (0.18 + Math.random() * 0.22) : (0.45 + Math.random() * 0.45);
+        f.guardHold = false;
+
+        if (opp.state === 'attack' && dist < 130 && Math.random() < (hard ? 0.48 : 0.16)) {
+          f.aiIntent = 'guard';
+        } else if (f.form === 'wizard' && dist < 190 && Math.random() < (hard ? 0.42 : 0.2)) {
+          f.aiIntent = 'retreat';
+        } else if (dist > (f.form === 'wizard' ? 420 : 120)) {
+          f.aiIntent = 'approach';
+        } else {
+          f.aiIntent = 'fight';
+        }
+
+        if (f.energy >= 60 && Math.random() < (hard ? 0.32 : 0.12)) {
+          triggerAction(f, opp, 'ult');
+        } else if (f.skillCd <= 0 && dist < 240 && Math.random() < (hard ? 0.4 : 0.2)) {
+          triggerAction(f, opp, 'skill');
+        } else if (dist < (f.form === 'wizard' ? 520 : 125) && Math.random() < (hard ? 0.72 : 0.45)) {
+          triggerAction(f, opp, 'attack');
+        } else if (Math.random() < 0.14 && f.grounded) {
+          triggerAction(f, opp, 'jump');
+        }
+      }
+
+      if (['idle', 'run', 'guard', 'jump'].includes(f.state)) {
+        if (f.aiIntent === 'guard') {
+          f.guardHold = true;
+          f.vx *= 0.75;
+          f.facing = dirToOpp;
+        } else if (f.aiIntent === 'approach') {
+          f.vx = dirToOpp * f.stats.spd * (hard ? 0.9 : 0.65);
+          f.facing = dirToOpp;
+        } else if (f.aiIntent === 'retreat') {
+          f.vx = -dirToOpp * f.stats.spd * 0.75;
+          f.facing = dirToOpp;
+        } else {
+          f.vx *= 0.8;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 8. 物理更新 & 固定步长主循环
+    // =========================================================================
+    function updateFighter(f, opp, dt) {
+      f.animT += dt;
+      f.stateT += dt;
+      f.invuln = Math.max(0, f.invuln - dt);
+      f.flash = Math.max(0, f.flash - dt);
+      f.skillCd = Math.max(0, f.skillCd - dt);
+      f.comboWindow = Math.max(0, f.comboWindow - dt);
+      f.hitDisplayTimer = Math.max(0, f.hitDisplayTimer - dt);
+      if (f.hitDisplayTimer <= 0) f.hitCount = 0;
+
+      // 延迟黄血条与自动回护甲
+      f.hpLag += (f.hp - f.hpLag) * Math.min(1, dt * 5.2);
+      if (!f.guardHold && f.state !== 'broken') {
+        f.guard = Math.min(f.stats.maxGuard, f.guard + 12 * dt);
+      }
+
+      // 挤压弹性恢复
+      f.squashX += (1 - f.squashX) * Math.min(1, dt * 13);
+      f.squashY += (1 - f.squashY) * Math.min(1, dt * 13);
+
+      // 玩家输入驱动
+      if (f.isP1 && gamePhase === 'fight') {
+        while (queuedActions.length > 0) {
+          triggerAction(f, opp, queuedActions.shift());
+        }
+        const move = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+        f.guardHold = keys.guard && f.grounded && ['idle', 'run', 'guard'].includes(f.state);
+        if (f.guardHold) {
+          f.vx *= 0.72;
+          f.state = 'guard';
+          f.facing = opp.x >= f.x ? 1 : -1;
+        } else if (['idle', 'run', 'jump'].includes(f.state)) {
+          const spdMul = f.wigLost ? 0.88 : 1.0;
+          if (move !== 0) {
+            f.vx = move * f.stats.spd * spdMul;
+            f.facing = move;
+            if (f.grounded) f.state = 'run';
+          } else {
+            f.vx *= f.grounded ? 0.72 : 0.94;
+            if (Math.abs(f.vx) < 8) f.vx = 0;
+            if (f.grounded) f.state = 'idle';
+          }
+        }
+      } else if (!f.isP1) {
+        updateAI(f, opp, dt);
+        if (['idle', 'run', 'guard'].includes(f.state)) {
+          if (f.guardHold) f.state = 'guard';
+          else if (Math.abs(f.vx) > 20 && f.grounded) f.state = 'run';
+          else if (f.grounded) f.state = 'idle';
+        }
+      }
+
+      // 必杀技落地砸地逻辑（灌篮扣篮 & 宇航员陨石砸）
+      if (f.state === 'ult' && (f.form === 'street' || f.form === 'space')) {
+        if (f.stateT > 0.28 && !f.grounded && f.vy < 680) {
+          f.vy += (f.form === 'space' ? 2400 : 2100) * dt;
+        }
+        if (f.stateT > 0.32 && f.form === 'space') {
+          spawnParticles(f.x, f.y - 80, 1, '#5ed7ff', 90, 0, 5);
+        }
+      }
+
+      // 宇航员喷气尾迹
+      if (f.state === 'skill' && f.form === 'space') {
+        spawnParticles(f.x - f.facing * 26, f.y - 52, 2, Math.random() > 0.5 ? '#ff7a22' : '#ffd83d', 110, 40, 7);
+      }
+
+      // 重力与位置积分
+      const g = 1320 * FORMS[f.form].gravityMul;
+      if (!f.grounded) {
+        f.vy += g * dt;
+      }
+      f.x += f.vx * dt;
+      f.y += f.vy * dt;
+
+      // 摩擦与边界
+      if (['attack', 'skill', 'ult', 'hurt', 'broken', 'transform'].includes(f.state) && f.grounded) {
+        f.vx *= Math.pow(0.05, dt);
+      }
+      if (f.x < ARENA_L) { f.x = ARENA_L; f.vx = 0; }
+      if (f.x > ARENA_R) { f.x = ARENA_R; f.vx = 0; }
+
+      // 落地判定（包含大招冲击波！）
+      if (f.y >= FLOOR_Y) {
+        const wasAir = !f.grounded;
+        f.y = FLOOR_Y;
+        if (wasAir && f.state === 'ult' && (f.form === 'street' || f.form === 'space')) {
+          const mul = f.stats.fullSet ? 1.22 : 1.0;
+          const r = f.form === 'space' ? 175 : 155;
+          spawnShockwave(f.x, FLOOR_Y - 6, f.form === 'space' ? '#5ed7ff' : '#ffd83d', r);
+          spawnParticles(f.x, FLOOR_Y - 10, 20, '#ffffff', 260, 280, 9);
+          SFX.hitHeavy();
+          shakeMag = Math.max(shakeMag, 14);
+          if (Math.abs(opp.x - f.x) < r && opp.y > FLOOR_Y - 110) {
+            applyHit(f, opp, {
+              dmg: (f.form === 'space' ? 36 : 34) * f.stats.atk * mul,
+              guardDmg: 45,
+              knockX: 280,
+              knockY: -380,
+              heavy: true,
+              forceWig: true,
+              label: f.form === 'space' ? 'METEOR!' : 'DUNK!',
+            }, f.x);
+          }
+          f.state = 'idle';
+          f.stateT = 0;
+        }
+        f.vy = 0;
+        if (wasAir) {
+          f.grounded = true;
+          f.jumpsLeft = FORMS[f.form].maxJumps;
+          f.squashX = 1.18;
+          f.squashY = 0.84;
+          spawnParticles(f.x, FLOOR_Y - 2, 5, '#ffffff', 95, 60, 5);
+        }
+      }
+
+      // 近战判定框检测
+      if (f.activeHitbox && !f.hitDealt) {
+        const hb = f.activeHitbox;
+        if (f.stateT >= hb.start && f.stateT <= hb.end) {
+          const boxX = f.facing === 1 ? f.x + hb.ox - hb.w / 2 : f.x - hb.ox - hb.w / 2;
+          const boxY = f.y + hb.oy - hb.h / 2;
+          const oppBox = { x: opp.x - 34, y: opp.y - 116, w: 68, h: 116 };
+          if (boxX < oppBox.x + oppBox.w && boxX + hb.w > oppBox.x && boxY < oppBox.y + oppBox.h && boxY + hb.h > oppBox.y) {
+            f.hitDealt = true;
+            applyHit(f, opp, hb);
+          }
+        }
+      }
+
+      // 状态结束回落
+      if (['attack', 'skill', 'ult', 'hurt', 'broken', 'transform'].includes(f.state) && f.stateT >= f.stateDur) {
+        f.state = f.grounded ? 'idle' : 'jump';
+        f.activeHitbox = null;
+      }
+
+      // 变装旋转角度
+      if (f.state === 'transform') {
+        f.spinAngle = (f.stateT / f.stateDur) * Math.PI * 4;
+      } else {
+        f.spinAngle = 0;
+      }
+    }
+
+    function updateWorld(dt) {
+      if (bannerTimer > 0) bannerTimer -= dt;
+      shakeMag *= Math.exp(-14 * dt);
+      if (shakeMag < 0.2) shakeMag = 0;
+
+      // 粒子与文字永远更新
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.life += dt;
+        if (p.life >= p.maxLife) { particles.splice(i, 1); continue; }
+        p.vy += p.gravity * dt;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+      }
+      for (let i = popTexts.length - 1; i >= 0; i--) {
+        const t = popTexts[i];
+        t.life += dt;
+        if (t.life >= t.maxLife) { popTexts.splice(i, 1); continue; }
+        t.y += t.vy * dt;
+        t.vy *= 0.94;
+      }
+      for (let i = shockwaves.length - 1; i >= 0; i--) {
+        const s = shockwaves[i];
+        s.life += dt;
+        if (s.life >= s.maxLife) { shockwaves.splice(i, 1); continue; }
+        s.r += (s.maxR - s.r) * Math.min(1, dt * 13);
+      }
+
+      if (gamePhase === 'prep' || gamePhase === 'matchEnd') return;
+
+      if (gamePhase === 'intro') {
+        phaseTimer -= dt;
+        if (phaseTimer <= 0) {
+          gamePhase = 'fight';
+          showBanner('FIGHT!', '#ff74c6', 0.6);
+        }
+        return;
+      }
+
+      if (gamePhase === 'ko') {
+        phaseTimer -= dt;
+        updateFighter(p1, p2, dt * 0.45);
+        updateFighter(p2, p1, dt * 0.45);
+        if (phaseTimer <= 0) {
+          if (p1Wins >= 2 || p2Wins >= 2) {
+            gamePhase = 'matchEnd';
+            const won = p1Wins >= 2;
+            document.getElementById('result-emoji').textContent = won ? '🏆' : '😵';
+            document.getElementById('result-title').textContent = won ? 'VICTORY!' : 'DEFEAT';
+            document.getElementById('result-sub').textContent = won
+              ? `最终比分 ${p1Wins} : ${p2Wins} · 恭喜击败对手！`
+              : `最终比分 ${p1Wins} : ${p2Wins} · 调整配装再来一局`;
+            document.getElementById('result-overlay').classList.remove('hidden');
+          } else {
+            roundNum++;
+            startRound();
+          }
+        }
+        return;
+      }
+
+      // Hitstop 顿帧（只冻结角色/弹幕逻辑）
+      if (hitstop > 0) {
+        hitstop -= dt;
+        return;
+      }
+
+      simTime += dt;
+      if (prep.aiMode !== 'dummy') {
+        roundTime = Math.max(0, roundTime - dt);
+      }
+
+      updateFighter(p1, p2, dt);
+      updateFighter(p2, p1, dt);
+
+      // 角色轻微防重叠推挤
+      const overlap = 56 - Math.abs(p1.x - p2.x);
+      if (overlap > 0 && Math.abs(p1.y - p2.y) < 76) {
+        const push = overlap * 0.5;
+        if (p1.x <= p2.x) { p1.x -= push; p2.x += push; }
+        else { p1.x += push; p2.x -= push; }
+      }
+
+      // 弹幕更新
+      for (let i = projectiles.length - 1; i >= 0; i--) {
+        const pr = projectiles[i];
+        pr.life += dt;
+        pr.x += pr.vx * dt;
+        pr.y += pr.vy * dt;
+        pr.rot += 10 * dt;
+        if (pr.kind === 'ball') pr.vy += 380 * dt;
+        if (pr.life >= pr.maxLife || pr.x < -40 || pr.x > W + 40) {
+          projectiles.splice(i, 1);
+          continue;
+        }
+        const attacker = pr.ownerIsP1 ? p1 : p2;
+        const target = pr.ownerIsP1 ? p2 : p1;
+        if (Math.abs(pr.x - target.x) < pr.r + 32 && pr.y > target.y - 116 && pr.y < target.y) {
+          const hit = applyHit(attacker, target, {
+            dmg: pr.dmg, guardDmg: pr.guardDmg, knockX: pr.knockX, knockY: pr.knockY, heavy: !!pr.heavy,
+          }, pr.x);
+          if (hit) projectiles.splice(i, 1);
+        }
+      }
+
+      // 地面星轨法阵更新
+      for (let i = hazards.length - 1; i >= 0; i--) {
+        const hz = hazards[i];
+        hz.life += dt;
+        if (!hz.triggered && hz.life >= hz.timer) {
+          hz.triggered = true;
+          const attacker = hz.ownerIsP1 ? p1 : p2;
+          const target = hz.ownerIsP1 ? p2 : p1;
+          spawnShockwave(hz.x, hz.y - 6, '#c084fc', hz.r + 25);
+          spawnParticles(hz.x, hz.y - 40, 22, '#ffd83d', 280, -140, 9);
+          SFX.hitHeavy();
+          shakeMag = Math.max(shakeMag, 12);
+          if (Math.abs(target.x - hz.x) < hz.r && target.y > FLOOR_Y - 140) {
+            applyHit(attacker, target, {
+              dmg: hz.dmg, guardDmg: hz.guardDmg, knockX: 140, knockY: -490, heavy: true, forceWig: true, label: 'NOVA!',
+            }, hz.x);
+          }
+        }
+        if (hz.life >= hz.maxLife) hazards.splice(i, 1);
+      }
+
+      // 掉落假发/帽子物理 & 捡回
+      for (let i = pickups.length - 1; i >= 0; i--) {
+        const pk = pickups[i];
+        if (!pk.grounded) {
+          pk.vy += 1080 * dt;
+          pk.x += pk.vx * dt;
+          pk.y += pk.vy * dt;
+          pk.rot += pk.vrot * dt;
+          if (pk.x < ARENA_L + 16 || pk.x > ARENA_R - 16) pk.vx *= -0.6;
+          if (pk.y >= FLOOR_Y - 14) {
+            pk.y = FLOOR_Y - 14;
+            if (Math.abs(pk.vy) > 120) {
+              pk.vy *= -0.45;
+              pk.vx *= 0.65;
+            } else {
+              pk.vy = 0; pk.vx = 0; pk.rot = 0; pk.grounded = true;
+            }
+          }
+        } else {
+          const owner = pk.ownerIsP1 ? p1 : p2;
+          if (Math.abs(owner.x - pk.x) < 48 && owner.y > FLOOR_Y - 60 && owner.state !== 'ko') {
+            owner.wigLost = false;
+            owner.lostPart = null;
+            owner.hp = Math.min(owner.stats.maxHp, owner.hp + 12);
+            SFX.pickup();
+            spawnParticles(owner.x, owner.y - 100, 10, '#ffd83d', 150, 80, 6);
+            spawnPop(owner.x, owner.y - 142, '戴回! +12HP', '#2ec995', 20);
+            pickups.splice(i, 1);
+          }
+        }
+      }
+
+      // 胜负判定
+      if (prep.aiMode !== 'dummy' && (p1.hp <= 0 || p2.hp <= 0 || roundTime <= 0)) {
+        const p1Won = p2.hp <= 0 || (roundTime <= 0 && p1.hp >= p2.hp);
+        if (p1Won) { p1Wins++; p2.state = 'ko'; }
+        else { p2Wins++; p1.state = 'ko'; }
+        gamePhase = 'ko';
+        phaseTimer = 1.65;
+        showBanner('K.O.!', '#ff3545', 1.4);
+        shakeMag = 16;
+        SFX.ko();
+      }
+    }
+
+    // =========================================================================
+    // 9. Canvas 2D 精修赛璐珞渲染器
+    // =========================================================================
+    function solveIK(sx, sy, tx, ty, L1, L2, bendDir) {
+      let dx = tx - sx, dy = ty - sy;
+      let d = Math.max(Math.abs(L1 - L2) + 0.5, Math.min(L1 + L2 - 0.5, Math.hypot(dx, dy)));
+      const base = Math.atan2(dy, dx);
+      const cosA = Math.max(-1, Math.min(1, (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d)));
+      const off = Math.acos(cosA) * bendDir;
+      return { x: sx + Math.cos(base + off) * L1, y: sy + Math.sin(base + off) * L1 };
+    }
+
+    function drawBackground() {
+      // 粉蓝马卡龙斜纹美漫球场背景
+      ctx.fillStyle = '#dcf8ff';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#ff92d0';
+      ctx.beginPath(); ctx.moveTo(-20, 220); ctx.lineTo(W + 40, -60); ctx.lineTo(W + 40, 80); ctx.lineTo(-20, 360); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#6ad8ff';
+      ctx.beginPath(); ctx.moveTo(-20, 340); ctx.lineTo(W + 40, 60); ctx.lineTo(W + 40, 190); ctx.lineTo(-20, 470); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.65)';
+      ctx.beginPath(); ctx.moveTo(-20, 120); ctx.lineTo(W + 40, -140); ctx.lineTo(W + 40, -20); ctx.lineTo(-20, 240); ctx.closePath(); ctx.fill();
+
+      // 暖色木纹球场地板
+      ctx.fillStyle = '#f1be78';
+      ctx.fillRect(0, FLOOR_Y - 18, W, H - (FLOOR_Y - 18));
+      ctx.strokeStyle = '#141414';
+      ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(0, FLOOR_Y - 18); ctx.lineTo(W, FLOOR_Y - 18); ctx.stroke();
+
+      // 中场白线圆环
+      ctx.strokeStyle = 'rgba(255, 250, 230, 0.72)';
+      ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.ellipse(W / 2, FLOOR_Y + 6, 130, 22, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(W / 2, FLOOR_Y - 18); ctx.lineTo(W / 2, H); ctx.stroke();
+    }
+
+    function drawHairGraphic(id) {
+      ctx.strokeStyle = '#141414';
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      if (id === 'silver_middle') {
+        ctx.fillStyle = '#c4cbd6';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(0, -34);
+        ctx.bezierCurveTo(-30, -36, -54, -18, -56, 12);
+        ctx.lineTo(-42, 14); ctx.lineTo(-34, 2); ctx.lineTo(-22, 14); ctx.lineTo(-6, -4); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, -34);
+        ctx.bezierCurveTo(30, -36, 54, -18, 56, 14);
+        ctx.lineTo(42, 16); ctx.lineTo(34, 4); ctx.lineTo(22, 16); ctx.lineTo(6, -4); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+      } else if (id === 'curly') {
+        ctx.fillStyle = '#fff1cf'; ctx.lineWidth = 4.2;
+        [[-26, -24, 13], [-8, -32, 15], [12, -32, 14], [28, -22, 12]].forEach(([x, y, r]) => {
+          ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        });
+      } else if (id === 'spiky') {
+        ctx.fillStyle = '#ffd83d'; ctx.lineWidth = 4.5;
+        ctx.beginPath();
+        ctx.moveTo(-26, -18); ctx.lineTo(-34, -40); ctx.lineTo(-10, -28);
+        ctx.lineTo(0, -52); ctx.lineTo(12, -28); ctx.lineTo(34, -42); ctx.lineTo(24, -18); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+      } else {
+        // 经典呆毛
+        ctx.fillStyle = '#ffe03b'; ctx.lineWidth = 4.5;
+        ctx.beginPath();
+        ctx.moveTo(-6, -26);
+        ctx.quadraticCurveTo(-18, -54, 0, -48);
+        ctx.quadraticCurveTo(10, -56, 12, -32);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+      }
+    }
+
+    function drawHeadwearGraphic(id) {
+      ctx.strokeStyle = '#141414';
+      ctx.lineJoin = 'round';
+      if (id === 'street_cap') {
+        ctx.fillStyle = '#ff3545'; ctx.lineWidth = 4.5;
+        ctx.beginPath(); ctx.ellipse(-42, -8, 16, 7, -0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#2b2f38';
+        ctx.beginPath(); ctx.arc(0, -10, 40, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#d92f3e';
+        ctx.beginPath(); ctx.moveTo(-40, -10); ctx.arc(0, -10, 40, Math.PI, Math.PI * 1.38); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#ffd83d'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(-18, -28, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else if (id === 'headband') {
+        ctx.fillStyle = '#e53945'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.roundRect(-41, -24, 82, 13, 6); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(-39, -20, 78, 5);
+      } else if (id === 'chef') {
+        ctx.fillStyle = '#ffffff'; ctx.lineWidth = 4.2;
+        ctx.beginPath(); ctx.arc(-16, -42, 16, 0, Math.PI * 2); ctx.arc(4, -48, 19, 0, Math.PI * 2); ctx.arc(24, -40, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.roundRect(-24, -34, 52, 18, 4); ctx.fill(); ctx.stroke();
+      } else if (id === 'space') {
+        ctx.fillStyle = 'rgba(155, 226, 255, 0.28)'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.arc(0, 8, 52, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.arc(0, 8, 42, -1.1, -0.4); ctx.stroke();
+      } else if (id === 'detective') {
+        ctx.fillStyle = '#a2744a'; ctx.lineWidth = 4.5;
+        ctx.beginPath(); ctx.arc(0, -14, 38, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#8b5f39';
+        ctx.beginPath(); ctx.ellipse(24, -14, 24, 8, 0.14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else if (id === 'dino_hood') {
+        ctx.fillStyle = '#a8df72'; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.moveTo(-24, -30); ctx.lineTo(-14, -52); ctx.lineTo(-4, -32); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-2, -32); ctx.lineTo(8, -56); ctx.lineTo(18, -32); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fff7d6';
+        ctx.beginPath(); ctx.moveTo(-22, -18); ctx.lineTo(-16, -6); ctx.lineTo(-10, -18); ctx.moveTo(8, -18); ctx.lineTo(14, -6); ctx.lineTo(20, -18); ctx.fill(); ctx.stroke();
+      } else if (id === 'cyber_visor') {
+        ctx.fillStyle = '#1b2036'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.roundRect(-34, -16, 70, 18, 6); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = '#5ed7ff'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(-28, -10); ctx.lineTo(28, -10); ctx.stroke();
+      } else if (id === 'cowboy') {
+        ctx.fillStyle = '#8b552e'; ctx.lineWidth = 4.5;
+        ctx.beginPath(); ctx.ellipse(0, -16, 54, 11, -0.05, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#a8683a';
+        ctx.beginPath(); ctx.roundRect(-26, -46, 52, 32, 10); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#5b3419'; ctx.fillRect(-25, -24, 50, 7);
+      } else if (id === 'grad') {
+        ctx.fillStyle = '#232630'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(-52, -26); ctx.lineTo(0, -48); ctx.lineTo(52, -26); ctx.lineTo(0, -6); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = '#ffd83d'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(0, -26); ctx.lineTo(-42, -16); ctx.lineTo(-42, 4); ctx.stroke();
+      } else if (id === 'pirate') {
+        ctx.fillStyle = '#23262e'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.ellipse(-7, -3, 14, 12, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#272a33'; ctx.lineWidth = 4.5;
+        ctx.beginPath(); ctx.moveTo(-52, -14); ctx.quadraticCurveTo(0, -66, 52, -14); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(0, -28, 7, 0, Math.PI * 2); ctx.fill();
+      } else if (id === 'wizard') {
+        ctx.fillStyle = '#5e40ac'; ctx.lineWidth = 4.5;
+        ctx.beginPath(); ctx.ellipse(0, -14, 54, 12, -0.06, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-30, -16); ctx.quadraticCurveTo(-8, -76, 18, -68); ctx.lineTo(30, -16); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#ffd83d';
+        ctx.beginPath(); ctx.arc(2, -40, 5.5, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    function drawFighter(f) {
+      const e = f.equip;
+      const TOP_COL = {
+        black_hoodie: '#1b1d22', white_tee: '#f8fafc', jersey07: '#e53945', chef_coat: '#ffffff',
+        space_suit: '#f1f5f9', detective_cape: '#9c6f46', dino_suit: '#46a35e', cyber_jacket: '#1e2236',
+        cowboy_vest: '#8b552e', grad_robe: '#252833', pirate_vest: '#d93845', wizard_robe: '#5e40ac',
+      };
+      const PANT_COL = {
+        grey_slacks: '#8d9299', denim_overalls: '#4f759e', black_overalls: '#23262e', red_shorts: '#e53945',
+        space_pants: '#cbd5e1', detective_pants: '#8d623c', dino_pants: '#46a35e', cyber_pants: '#232842',
+        cowboy_jeans: '#4c729c', pirate_pants: '#363a47', wizard_pants: '#4a318c',
+      };
+      const SHOE_COL = {
+        black_leather: '#1a1c22', aj_red_white: '#e53945', duck_yellow: '#ffb703', space_boots: '#cbd5e1',
+        cyber_boots: '#1f243b', cowboy_boots: '#7a4722', pirate_boots: '#29221f',
+      };
+      const SOLE_COL = {
+        black_leather: '#323742', aj_red_white: '#ffffff', duck_yellow: '#141414', space_boots: '#475569',
+        cyber_boots: '#5ed7ff', cowboy_boots: '#3d2210', pirate_boots: '#5c4b40',
+      };
+      const topCol = TOP_COL[e.top] || '#1b1d22';
+      const pantCol = PANT_COL[e.bottom] || '#8d9299';
+      const shoeCol = SHOE_COL[e.shoes] || '#1a1c22';
+      const soleCol = SOLE_COL[e.shoes] || '#323742';
+
+      // 地面阴影
+      const hFrac = Math.max(0.25, 1 - (FLOOR_Y - f.y) / 360);
+      ctx.fillStyle = 'rgba(20, 20, 20, 0.2)';
+      ctx.beginPath(); ctx.ellipse(f.x, FLOOR_Y + 4, 46 * hFrac, 10 * hFrac, 0, 0, Math.PI * 2); ctx.fill();
+
+      ctx.save();
+      ctx.translate(f.x, f.y);
+      ctx.scale(f.facing * f.squashX, f.squashY);
+      if (f.state === 'transform') {
+        ctx.translate(0, -56);
+        ctx.rotate(f.spinAngle);
+        ctx.translate(0, 56);
+      } else if (f.state === 'ko') {
+        ctx.translate(0, -18);
+        ctx.rotate(-1.45);
+        ctx.translate(0, 18);
+      }
+
+      const t = f.animT;
+      const bob = f.state === 'run' ? Math.abs(Math.sin(t * 14)) * -8 : Math.sin(t * 4.5) * 3;
+      const lean = f.state === 'run' ? 0.14 : f.state === 'attack' ? 0.18 : f.state === 'skill' ? 0.28 : f.state === 'hurt' ? -0.22 : f.state === 'guard' ? -0.1 : 0;
+
+      // 宇航员背后头盔白壳 / 恐龙头套后壳
+      if (!f.wigLost && e.headwear === 'space') {
+        ctx.fillStyle = '#f1f5f9'; ctx.strokeStyle = '#141414'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.arc(0, -90 + bob, 54, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else if (!f.wigLost && e.headwear === 'dino_hood') {
+        ctx.fillStyle = '#46a35e'; ctx.strokeStyle = '#141414'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.arc(0, -92 + bob, 49, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      }
+
+      // 双腿（2-Bone IK 外展膝盖）
+      const stride = f.state === 'run' ? Math.sin(t * 14) * 20 : 0;
+      const legTargets = [
+        { hx: -16, fx: -22 - stride, fy: f.grounded ? -4 : -10, isL: true },
+        { hx: 16, fx: 22 + stride, fy: f.grounded ? -4 : -16, isL: false },
+      ];
+      legTargets.forEach((lt) => {
+        const knee = solveIK(lt.hx, -36 + bob, lt.fx, lt.fy - 10, 20, 20, lt.isL ? 1 : -1);
+        ctx.strokeStyle = '#141414'; ctx.lineWidth = 22; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.beginPath(); ctx.moveTo(lt.hx, -36 + bob); ctx.lineTo(knee.x, knee.y); ctx.lineTo(lt.fx, lt.fy - 8); ctx.stroke();
+        ctx.strokeStyle = pantCol; ctx.lineWidth = 12.5; ctx.stroke();
+        // 鞋子
+        ctx.fillStyle = shoeCol; ctx.strokeStyle = '#141414'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.roundRect(lt.fx - 13, lt.fy - 10, 32, 13, 5); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = soleCol;
+        ctx.beginPath(); ctx.roundRect(lt.fx - 13, lt.fy - 2, 32, 6, 3); ctx.fill(); ctx.stroke();
+      });
+
+      // 躯干倾斜组
+      ctx.save();
+      ctx.translate(0, -40 + bob);
+      ctx.rotate(lean);
+
+      // 上衣主体
+      ctx.fillStyle = f.flash > 0 ? '#ffffff' : topCol;
+      ctx.strokeStyle = '#141414'; ctx.lineWidth = 5; ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.roundRect(-30, -34, 60, 44, 14);
+      ctx.fill(); ctx.stroke();
+
+      // 服装特征细节
+      if (f.flash <= 0) {
+        if (e.top === 'black_hoodie') {
+          ctx.fillStyle = '#e8edf2'; ctx.lineWidth = 3;
+          ctx.fillRect(-20, -28, 7, 36); ctx.strokeRect(-20, -28, 7, 36);
+          ctx.fillRect(13, -28, 7, 36); ctx.strokeRect(13, -28, 7, 36);
+        } else if (e.top === 'jersey07') {
+          ctx.fillStyle = '#ffffff'; ctx.font = '900 18px "Fredoka", sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('07', 2, -6);
+        } else if (e.top === 'space_suit') {
+          ctx.fillStyle = '#2563eb'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(-8, -12, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        } else if (e.top === 'wizard_robe') {
+          ctx.strokeStyle = '#ffd83d'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(-24, -28); ctx.quadraticCurveTo(0, -10, 24, -28); ctx.stroke();
+        } else if (e.top === 'dino_suit') {
+          ctx.fillStyle = '#b4e882';
+          ctx.beginPath(); ctx.ellipse(0, -6, 18, 12, 0, 0, Math.PI * 2); ctx.fill();
+        } else if (e.top === 'cyber_jacket') {
+          ctx.strokeStyle = '#5ed7ff'; ctx.lineWidth = 3.5;
+          ctx.beginPath(); ctx.moveTo(-22, -26); ctx.lineTo(-10, -10); ctx.lineTo(-10, 6); ctx.stroke();
+          ctx.strokeStyle = '#ff74c6';
+          ctx.beginPath(); ctx.moveTo(22, -26); ctx.lineTo(10, -10); ctx.lineTo(10, 6); ctx.stroke();
+        } else if (e.top === 'grad_robe') {
+          ctx.fillStyle = '#d93845';
+          ctx.beginPath(); ctx.moveTo(-18, -32); ctx.lineTo(0, -6); ctx.lineTo(18, -32); ctx.lineTo(10, -32); ctx.lineTo(0, -16); ctx.lineTo(-10, -32); ctx.closePath(); ctx.fill();
+        } else if (e.top === 'cowboy_vest') {
+          ctx.fillStyle = '#ffd83d'; ctx.beginPath(); ctx.arc(14, -14, 5, 0, Math.PI * 2); ctx.fill();
+        }
+        // 背带裤叠加
+        if (e.bottom === 'denim_overalls' || e.bottom === 'black_overalls') {
+          ctx.fillStyle = e.bottom === 'denim_overalls' ? '#4f759e' : '#262a34';
+          ctx.strokeStyle = '#141414'; ctx.lineWidth = 3;
+          ctx.fillRect(-20, -12, 40, 22); ctx.strokeRect(-20, -12, 40, 22);
+          ctx.fillRect(-16, -32, 6, 20); ctx.fillRect(10, -32, 6, 20);
+        }
+      }
+
+      // 头部
+      ctx.save();
+      ctx.translate(0, -56);
+      ctx.fillStyle = f.flash > 0 ? '#ffffff' : '#ffd83d';
+      ctx.strokeStyle = '#141414'; ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 41, 36, 0, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+
+      // 光头反光（掉假发后喜剧高光！）
+      if (f.wigLost && f.flash <= 0) {
+        ctx.strokeStyle = '#fff9c4'; ctx.lineWidth = 4.5; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.arc(-6, -12, 22, -2.5, -1.3); ctx.stroke();
+      }
+
+      if (f.flash <= 0) {
+        // 大红圆腮红
+        ctx.fillStyle = '#ff2130';
+        ctx.beginPath(); ctx.arc(-28, 12, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(30, 12, 10, 0, Math.PI * 2); ctx.fill();
+
+        // 眼睛
+        ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#141414'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.ellipse(-7, -3, 13, 13, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(15, -3, 13, 13, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+        if (f.state === 'hurt' || f.state === 'broken' || f.state === 'ko') {
+          ctx.strokeStyle = '#141414'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+          [[-7, -3], [15, -3]].forEach(([ex, ey]) => {
+            ctx.beginPath(); ctx.moveTo(ex - 4, ey - 4); ctx.lineTo(ex + 4, ey + 4);
+            ctx.moveTo(ex + 4, ey - 4); ctx.lineTo(ex - 4, ey + 4); ctx.stroke();
+          });
+        } else {
+          ctx.fillStyle = '#141414';
+          ctx.beginPath(); ctx.arc(-4, -2, 4.8, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(18, -2, 4.8, 0, Math.PI * 2); ctx.fill();
+          if (['attack', 'skill', 'ult'].includes(f.state)) {
+            // 发力皱眉
+            ctx.strokeStyle = '#141414'; ctx.lineWidth = 3.5;
+            ctx.beginPath(); ctx.moveTo(-18, -14); ctx.lineTo(4, -8); ctx.moveTo(26, -14); ctx.lineTo(4, -8); ctx.stroke();
+          }
+        }
+
+        // 橘色扁嘴
+        ctx.fillStyle = '#ffa81d'; ctx.strokeStyle = '#141414'; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.ellipse(5, 16, 13, 9, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-5, 16); ctx.quadraticCurveTo(5, 20, 15, 16); ctx.stroke();
+
+        // 汗珠（掉假发/破防）
+        if (f.wigLost || f.state === 'broken') {
+          ctx.fillStyle = '#48c9f8'; ctx.strokeStyle = '#141414'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(-30, -24); ctx.quadraticCurveTo(-36, -12, -30, -10); ctx.quadraticCurveTo(-24, -12, -30, -24); ctx.fill(); ctx.stroke();
+        }
+      }
+
+      // 发型 & 头饰（未被击飞时）
+      if (!f.wigLost || f.lostPart?.type !== 'hair') {
+        if (f.flash <= 0) drawHairGraphic(e.hair);
+      }
+      if ((!f.wigLost || f.lostPart?.type !== 'headwear') && e.headwear !== 'none') {
+        if (f.flash <= 0) drawHeadwearGraphic(e.headwear);
+      }
+      ctx.restore(); // head
+
+      // 项链（放在头下沿之上）
+      if (f.flash <= 0) {
+        if (e.necklace === 'dog_tag') {
+          ctx.strokeStyle = '#e2e7ee'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(-14, -26); ctx.quadraticCurveTo(2, -8, 16, -26); ctx.stroke();
+          ctx.fillStyle = '#d3d9e2'; ctx.strokeStyle = '#141414'; ctx.lineWidth = 2.5;
+          ctx.fillRect(-4, -18, 10, 13); ctx.strokeRect(-4, -18, 10, 13);
+        } else if (e.necklace === 'headphones') {
+          ctx.fillStyle = '#2b303c'; ctx.strokeStyle = '#141414'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.ellipse(-18, -22, 8, 10, -0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(18, -22, 8, 10, 0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#5ed7ff';
+          ctx.beginPath(); ctx.arc(-18, -22, 3.5, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(18, -22, 3.5, 0, Math.PI * 2); ctx.fill();
+        } else if (e.necklace === 'red_scarf' || e.necklace === 'paisley_bandana' || e.necklace === 'stripe_scarf') {
+          ctx.fillStyle = e.necklace === 'stripe_scarf' ? '#e53945' : '#d93845';
+          ctx.strokeStyle = '#141414'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(-20, -28); ctx.lineTo(20, -28); ctx.lineTo(0, -6); ctx.closePath(); ctx.fill(); ctx.stroke();
+        } else if (e.necklace === 'gold_chain') {
+          ctx.strokeStyle = '#ffd83d'; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.moveTo(-16, -26); ctx.quadraticCurveTo(0, -8, 16, -26); ctx.stroke();
+          ctx.fillStyle = '#ffd83d'; ctx.strokeStyle = '#141414'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(0, -14, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
+      }
+
+      // 前臂 + 武器道具
+      const punchExt = ['attack', 'skill'].includes(f.state) ? Math.sin(Math.min(1, f.stateT / Math.max(0.1, f.stateDur)) * Math.PI) * 34 : 0;
+      const hx = f.state === 'guard' ? 28 : 22 + punchExt;
+      const hy = f.state === 'guard' ? -24 : (f.state === 'skill' && f.form === 'wizard' ? -44 : -4 + Math.sin(t * 6) * 3);
+      ctx.strokeStyle = '#141414'; ctx.lineWidth = 20; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(16, -20); ctx.lineTo(hx, hy); ctx.stroke();
+      ctx.strokeStyle = f.flash > 0 ? '#ffffff' : topCol; ctx.lineWidth = 11.5; ctx.stroke();
+      // 黄色小手
+      ctx.fillStyle = f.flash > 0 ? '#ffffff' : '#ffd528'; ctx.strokeStyle = '#141414'; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.arc(hx, hy, 9.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      // 形态专属手持道具
+      if (f.form === 'street' && f.state !== 'ult') {
+        ctx.fillStyle = '#f46e1b'; ctx.strokeStyle = '#141414'; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.arc(hx + 10, hy + 10, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(hx - 4, hy + 10); ctx.lineTo(hx + 24, hy + 10); ctx.stroke();
+      } else if (f.form === 'wizard') {
+        ctx.strokeStyle = '#5c3a21'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx + 24, hy - 26); ctx.stroke();
+        ctx.fillStyle = '#ffd83d'; ctx.strokeStyle = '#141414'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(hx + 24, hy - 26, 7.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      }
+
+      // 格挡护盾
+      if (f.state === 'guard') {
+        ctx.strokeStyle = '#48c9f8'; ctx.lineWidth = 5;
+        ctx.fillStyle = 'rgba(72, 201, 248, 0.22)';
+        ctx.beginPath(); ctx.arc(28, -22, 42, -1.1, 1.1); ctx.stroke();
+      }
+
+      ctx.restore(); // torso
+      ctx.restore(); // fighter
+
+      // 调试判定框
+      if (prep.showHitbox) {
+        ctx.strokeStyle = 'rgba(46, 201, 149, 0.9)'; ctx.lineWidth = 2;
+        ctx.strokeRect(f.x - 34, f.y - 116, 68, 116);
+        if (f.activeHitbox && f.stateT >= f.activeHitbox.start && f.stateT <= f.activeHitbox.end) {
+          const hb = f.activeHitbox;
+          const bx = f.facing === 1 ? f.x + hb.ox - hb.w / 2 : f.x - hb.ox - hb.w / 2;
+          ctx.strokeStyle = 'rgba(255, 53, 69, 0.95)';
+          ctx.fillStyle = 'rgba(255, 53, 69, 0.22)';
+          ctx.fillRect(bx, f.y + hb.oy - hb.h / 2, hb.w, hb.h);
+          ctx.strokeRect(bx, f.y + hb.oy - hb.h / 2, hb.w, hb.h);
+        }
+      }
+
+      // 连击计数
+      if (f.hitCount >= 2 && f.hitDisplayTimer > 0) {
+        ctx.save();
+        ctx.font = '900 28px "Fredoka", sans-serif';
+        ctx.textAlign = f.isP1 ? 'left' : 'right';
+        ctx.strokeStyle = '#141414'; ctx.lineWidth = 6;
+        ctx.fillStyle = '#ffd83d';
+        const cx = f.isP1 ? 48 : W - 48;
+        ctx.strokeText(`${f.hitCount} HIT!`, cx, 128);
+        ctx.fillText(`${f.hitCount} HIT!`, cx, 128);
+        ctx.restore();
+      }
+    }
+
+    function drawWorld() {
+      ctx.save();
+      if (shakeMag > 0) {
+        ctx.translate((Math.random() - 0.5) * shakeMag * 2, (Math.random() - 0.5) * shakeMag * 2);
+      }
+
+      drawBackground();
+
+      // 地面星轨法阵
+      hazards.forEach((hz) => {
+        const k = hz.life / hz.timer;
+        ctx.save();
+        ctx.translate(hz.x, hz.y - 4);
+        ctx.fillStyle = hz.triggered ? 'rgba(192, 132, 252, 0.55)' : `rgba(192, 132, 252, ${0.15 + k * 0.25})`;
+        ctx.strokeStyle = hz.triggered ? '#ffd83d' : '#7c54e8';
+        ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.ellipse(0, 0, hz.r, hz.r * 0.22, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        if (hz.triggered) {
+          ctx.fillStyle = 'rgba(255, 216, 61, 0.35)';
+          ctx.fillRect(-hz.r * 0.65, -260, hz.r * 1.3, 260);
+        }
+        ctx.restore();
+      });
+
+      // 掉落的假发/头饰
+      pickups.forEach((pk) => {
+        ctx.save();
+        ctx.translate(pk.x, pk.y);
+        if (pk.grounded) {
+          // 醒目捡回光圈
+          const pulse = 0.5 + Math.sin(simTime * 8) * 0.5;
+          ctx.strokeStyle = `rgba(46, 201, 149, ${0.4 + pulse * 0.5})`;
+          ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.ellipse(0, 12, 28 + pulse * 8, 8, 0, 0, Math.PI * 2); ctx.stroke();
+        }
+        ctx.rotate(pk.rot);
+        ctx.scale(0.68, 0.68);
+        if (pk.type === 'hair') drawHairGraphic(pk.id);
+        else drawHeadwearGraphic(pk.id);
+        ctx.restore();
+      });
+
+      // 角色
+      if (p1 && p2) {
+        drawFighter(p2);
+        drawFighter(p1);
+      }
+
+      // 弹幕
+      projectiles.forEach((pr) => {
+        ctx.save();
+        ctx.translate(pr.x, pr.y);
+        ctx.rotate(pr.rot);
+        if (pr.kind === 'star') {
+          ctx.fillStyle = '#ffd83d'; ctx.strokeStyle = '#141414'; ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          for (let i = 0; i < 10; i++) {
+            const a = (Math.PI / 5) * i - Math.PI / 2;
+            const r = i % 2 === 0 ? pr.r : pr.r * 0.45;
+            if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+            else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+          }
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+        } else {
+          ctx.fillStyle = '#f46e1b'; ctx.strokeStyle = '#141414'; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.arc(0, 0, pr.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(-pr.r, 0); ctx.lineTo(pr.r, 0); ctx.moveTo(0, -pr.r); ctx.lineTo(0, pr.r); ctx.stroke();
+        }
+        ctx.restore();
+      });
+
+      // 冲击波
+      shockwaves.forEach((s) => {
+        const k = 1 - s.life / s.maxLife;
+        ctx.strokeStyle = s.color;
+        ctx.globalAlpha = k;
+        ctx.lineWidth = 8 * k;
+        ctx.beginPath(); ctx.ellipse(s.x, s.y, s.r, s.r * 0.25, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.globalAlpha = 1;
+      });
+
+      // 粒子
+      particles.forEach((p) => {
+        const k = 1 - p.life / p.maxLife;
+        ctx.globalAlpha = k;
+        ctx.fillStyle = p.color;
+        ctx.strokeStyle = '#141414';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(1, p.r * k), 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.globalAlpha = 1;
+      });
+
+      // 漫画拟声词
+      popTexts.forEach((t) => {
+        const k = 1 - t.life / t.maxLife;
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, k * 1.4);
+        ctx.font = `900 ${t.size}px "Fredoka", "Noto Sans SC", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.strokeStyle = '#141414'; ctx.lineWidth = 6; ctx.lineJoin = 'round';
+        ctx.fillStyle = t.color;
+        ctx.strokeText(t.text, t.x, t.y);
+        ctx.fillText(t.text, t.x, t.y);
+        ctx.restore();
+      });
+
+      // 回合中央横幅
+      if (bannerTimer > 0 && bannerText) {
+        ctx.save();
+        ctx.font = '900 72px "Fredoka", "Noto Sans SC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.strokeStyle = '#141414'; ctx.lineWidth = 14; ctx.lineJoin = 'round';
+        ctx.fillStyle = bannerColor;
+        ctx.strokeText(bannerText, W / 2, H / 2 - 20);
+        ctx.fillText(bannerText, W / 2, H / 2 - 20);
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    function syncHudLabels() {
+      if (!p1 || !p2) return;
+      const f1 = FORMS[p1.form];
+      const f2 = FORMS[p2.form];
+      document.getElementById('p1-form-pill').textContent = `${f1.icon} ${f1.name}`;
+      document.getElementById('p2-form-pill').textContent = `${f2.icon} ${f2.name}`;
+      document.getElementById('p2-name-badge').textContent = prep.aiMode === 'dummy' ? '木桩' : prep.aiMode === 'hard' ? '挑战AI' : 'AI';
+      document.getElementById('lbl-j').textContent = f1.labels.j;
+      document.getElementById('lbl-k').textContent = f1.labels.k;
+      document.getElementById('lbl-l').textContent = f1.labels.l;
+      document.getElementById('hud-round').textContent = `ROUND ${roundNum}`;
+      document.querySelectorAll('#p1-pips .pip').forEach((el, i) => el.classList.toggle('won', i < p1Wins));
+      document.querySelectorAll('#p2-pips .pip').forEach((el, i) => el.classList.toggle('won', i < p2Wins));
+    }
+
+    function updateHud() {
+      if (!p1 || !p2) return;
+      document.getElementById('p1-hp-fill').style.width = `${(p1.hp / p1.stats.maxHp) * 100}%`;
+      document.getElementById('p1-hp-lag').style.width = `${(p1.hpLag / p1.stats.maxHp) * 100}%`;
+      document.getElementById('p1-guard').style.width = `${(p1.guard / p1.stats.maxGuard) * 100}%`;
+      const e1 = document.getElementById('p1-energy');
+      e1.style.width = `${p1.energy}%`;
+      e1.classList.toggle('ready', p1.energy >= 50);
+
+      document.getElementById('p2-hp-fill').style.width = `${(p2.hp / p2.stats.maxHp) * 100}%`;
+      document.getElementById('p2-hp-lag').style.width = `${(p2.hpLag / p2.stats.maxHp) * 100}%`;
+      document.getElementById('p2-guard').style.width = `${(p2.guard / p2.stats.maxGuard) * 100}%`;
+      const e2 = document.getElementById('p2-energy');
+      e2.style.width = `${p2.energy}%`;
+      e2.classList.toggle('ready', p2.energy >= 50);
+
+      document.getElementById('hud-timer').textContent = prep.aiMode === 'dummy' ? '∞' : String(Math.ceil(roundTime)).padStart(2, '0');
+
+      const maxCdK = FORMS[p1.form].skillCd * p1.stats.cdMul;
+      document.getElementById('cd-k').style.transform = `scaleY(${Math.min(1, p1.skillCd / maxCdK).toFixed(3)})`;
+      document.getElementById('cd-l').style.transform = `scaleY(${p1.energy >= 60 ? 0 : (1 - p1.energy / 60).toFixed(3)})`;
+      document.getElementById('btn-vkey-trans').classList.toggle('ready', p1.energy >= 50);
+    }
+
+    // 顶部按钮事件
+    document.getElementById('btn-start').onclick = startMatch;
+    document.getElementById('btn-rematch').onclick = startMatch;
+    document.getElementById('btn-result-prep').onclick = () => {
+      document.getElementById('result-overlay').classList.add('hidden');
+      document.getElementById('prep-overlay').classList.remove('hidden');
+      gamePhase = 'prep';
+    };
+    document.getElementById('btn-prep').onclick = () => {
+      document.getElementById('result-overlay').classList.add('hidden');
+      document.getElementById('prep-overlay').classList.remove('hidden');
+      gamePhase = 'prep';
+    };
+    document.getElementById('btn-hitbox').onclick = (e) => {
+      prep.showHitbox = !prep.showHitbox;
+      e.currentTarget.classList.toggle('active', prep.showHitbox);
+    };
+    document.getElementById('btn-sound').onclick = (e) => {
+      const on = SFX.toggle();
+      e.currentTarget.textContent = on ? '🔊 音效开' : '🔇 已静音';
+    };
+
+    // 启动主循环
+    let lastFrameTs = 0;
+    function loop(ts) {
+      if (!lastFrameTs) lastFrameTs = ts;
+      const dt = Math.min(0.05, Math.max(0.001, (ts - lastFrameTs) / 1000));
+      lastFrameTs = ts;
+      updateWorld(dt);
+      drawWorld();
+      updateHud();
+      requestAnimationFrame(loop);
+    }
+
+    // 自动读取换装工坊穿搭（URL 参数优先，兜底 localStorage）
+    function detectFormFromEquip(eq) {
+      const counts = { street: 0, space: 0, wizard: 0 };
+      Object.keys(GEAR).forEach((slot) => {
+        const found = GEAR[slot].find((g) => g.id === eq[slot]);
+        if (found) counts[found.set] = (counts[found.set] || 0) + 1;
+      });
+      if (counts.space >= counts.street && counts.space >= counts.wizard && counts.space >= 2) return 'space';
+      if (counts.wizard >= counts.street && counts.wizard >= counts.space && counts.wizard >= 2) return 'wizard';
+      return 'street';
+    }
+
+    function loadStudioOutfit() {
+      const qs = new URLSearchParams(window.location.search);
+      let loaded = null;
+      let fromStudio = qs.get('from') === 'studio';
+
+      const fromUrl = {};
+      let urlHits = 0;
+      Object.keys(GEAR).forEach((slot) => {
+        const v = qs.get(slot);
+        if (v && GEAR[slot].some((g) => g.id === v)) {
+          fromUrl[slot] = v;
+          urlHits++;
+        }
+      });
+
+      if (urlHits > 0) {
+        loaded = { ...prep.equip, ...fromUrl };
+        try {
+          const prev = JSON.parse(localStorage.getItem('super_chick_studio_v2') || '{}');
+          localStorage.setItem('super_chick_studio_v2', JSON.stringify({ ...prev, ...loaded }));
+        } catch (_) {}
+      } else {
+        try {
+          const raw = localStorage.getItem('super_chick_studio_v2');
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            loaded = { ...prep.equip };
+            let hits = 0;
+            Object.keys(GEAR).forEach((slot) => {
+              if (parsed[slot] && GEAR[slot].some((g) => g.id === parsed[slot])) {
+                loaded[slot] = parsed[slot];
+                hits++;
+              }
+            });
+            if (hits > 0) fromStudio = true;
+          }
+        } catch (_) {}
+      }
+
+      if (loaded) {
+        prep.equip = loaded;
+        prep.mainForm = detectFormFromEquip(loaded);
+        prep.subForm = prep.mainForm === 'space' ? 'street' : (prep.mainForm === 'wizard' ? 'street' : 'space');
+        const badge = document.getElementById('studio-import-badge');
+        if (badge && fromStudio) badge.style.display = 'inline-flex';
+      }
+    }
+
+    loadStudioOutfit();
+    renderPrepUI();
+    p1 = createFighter(true, prep.mainForm, prep.equip, prep.subForm);
+    p2 = createFighter(false, 'space', FORMS.space.preset, 'street');
+    syncHudLabels();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

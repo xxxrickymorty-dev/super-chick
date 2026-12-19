@@ -339,66 +339,225 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    @media (max-width: 640px) {
-      body {
-        padding: 10px 10px calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+    .btn-text-short { display: none; }
+
+    @media (max-width: 767px) {
+      html, body {
+        height: 100dvh !important;
+        max-width: 100vw !important;
+        overflow: hidden !important;
       }
-      header h1 { font-size: 18px !important; }
+      body {
+        padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      .studio-shell {
+        height: 100% !important;
+        min-height: 0 !important;
+        gap: 6px !important;
+      }
+      header {
+        flex-wrap: nowrap !important;
+        gap: 6px !important;
+        flex-shrink: 0 !important;
+      }
+      header .brand-sub,
+      header .brand-ver {
+        display: none !important;
+      }
+      header .brand-icon {
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 16px !important;
+        border-radius: 10px !important;
+      }
+      header h1 {
+        font-size: 14px !important;
+        white-space: nowrap !important;
+      }
+      header .header-actions {
+        width: auto !important;
+        gap: 5px !important;
+        flex-shrink: 0 !important;
+      }
       header .comic-btn {
-        padding: 7px 10px !important;
-        font-size: 12px !important;
-        white-space: nowrap;
+        padding: 6px 8px !important;
+        font-size: 11px !important;
+        border-radius: 10px !important;
+        white-space: nowrap !important;
+      }
+      header .btn-text-long { display: none !important; }
+      header .btn-text-short { display: inline !important; }
+
+      .studio-main {
+        flex: 1 1 0% !important;
+        min-height: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 6px !important;
+      }
+      .stage-col {
+        flex-shrink: 0 !important;
+        gap: 5px !important;
+      }
+      .stage-topbar {
+        gap: 4px !important;
+      }
+      .seg-btn {
+        padding: 4px 8px !important;
+        font-size: 11px !important;
       }
       .stage-frame {
-        max-height: 46vh;
-        aspect-ratio: 4 / 4.25;
-        margin: 0 auto;
-        border-width: 3.5px;
-        border-radius: 22px;
-        box-shadow: 0 5px 0 var(--ink-1);
+        height: 34dvh !important;
+        max-height: 290px !important;
+        min-height: 210px !important;
+        width: auto !important;
+        max-width: 100% !important;
+        aspect-ratio: 4 / 4.2 !important;
+        margin: 0 auto !important;
+        border-width: 3px !important;
+        border-radius: 18px !important;
+        box-shadow: 0 4px 0 var(--ink-1) !important;
       }
-      .studio-panel {
-        border-radius: 18px;
-      }
-      .slot-tab {
-        padding: 7px 4px;
-        min-height: 46px;
-        font-size: 11px;
-      }
-      .wardrobe-card {
-        padding: 8px !important;
-      }
-      .icon-badge {
-        width: 32px;
-        height: 32px;
-        font-size: 17px;
+      #motion-panel {
+        padding: 5px 6px !important;
+        gap: 4px !important;
+        border-radius: 14px !important;
+        border-top-width: 3px !important;
       }
       .mode-btn {
-        font-size: 10.5px !important;
-        padding: 7px 2px !important;
-        white-space: nowrap;
+        font-size: 11px !important;
+        padding: 5px 2px !important;
+        border-radius: 10px !important;
+        border-width: 2px !important;
+        box-shadow: 0 2px 0 var(--ink-1) !important;
+        white-space: nowrap !important;
+      }
+      .speed-control-row,
+      .bg-control-row {
+        display: none !important;
+      }
+
+      .wardrobe-col {
+        flex: 1 1 0% !important;
+        min-height: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 6px !important;
+      }
+      .stats-card {
+        flex-shrink: 0 !important;
+        padding: 7px 10px !important;
+        gap: 5px !important;
+        border-radius: 14px !important;
+        border-top-width: 3px !important;
+      }
+      .stats-card .stats-top {
+        gap: 4px !important;
+        flex-wrap: nowrap !important;
+      }
+      .stats-card .stats-top > div {
+        flex-wrap: nowrap !important;
+        gap: 4px !important;
+      }
+      .stats-card .lv-pill {
+        padding: 3px 6px !important;
+        border-radius: 8px !important;
+      }
+      #stat-lv { font-size: 14px !important; }
+      #rating-stars { display: none !important; }
+      #stat-total-badge { font-size: 10px !important; padding: 2px 6px !important; white-space: nowrap !important; }
+      #synergy-badges { display: none !important; }
+      .stats-card .comic-btn {
+        padding: 5px 7px !important;
+        font-size: 11px !important;
+        border-radius: 9px !important;
+        white-space: nowrap !important;
+      }
+      .stats-bars-grid {
+        padding: 5px 8px !important;
+        gap: 8px !important;
+        border-radius: 9px !important;
+      }
+      .stat-track { height: 6px !important; }
+
+      .wardrobe-panel {
+        flex: 1 1 0% !important;
+        min-height: 0 !important;
+        padding: 8px !important;
+        gap: 6px !important;
+        border-radius: 16px !important;
+        border-top-width: 3px !important;
+        overflow: hidden !important;
+      }
+      #equipped-strip {
+        display: none !important;
+      }
+      #tab-bar {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        gap: 5px !important;
+        padding-bottom: 2px !important;
+        flex-shrink: 0 !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+      }
+      #tab-bar::-webkit-scrollbar { display: none; }
+      .slot-tab {
+        flex: 0 0 auto !important;
+        min-width: 50px !important;
+        padding: 5px 7px !important;
+        min-height: 42px !important;
+        font-size: 10px !important;
+        border-radius: 10px !important;
+      }
+      #items-grid {
+        flex: 1 1 0% !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        align-content: start !important;
+        gap: 6px !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding-bottom: 4px !important;
+      }
+      .wardrobe-card {
+        padding: 7px 8px !important;
+        border-radius: 12px !important;
+        gap: 7px !important;
+      }
+      .icon-badge {
+        width: 30px !important;
+        height: 30px !important;
+        font-size: 16px !important;
+        border-radius: 9px !important;
       }
     }
   </style>
 </head>
 <body class="py-4 px-3 sm:py-5 sm:px-6">
-  <div class="max-w-7xl mx-auto flex flex-col gap-4">
+  <div class="studio-shell max-w-7xl mx-auto flex flex-col gap-4 w-full">
     <!-- 顶部栏 -->
     <header class="flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-[#ffd83d] border-[3px] border-[#141414] shadow-[0_3px_0_#141414] flex items-center justify-center text-xl select-none shrink-0">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="brand-icon w-11 h-11 rounded-2xl bg-[#ffd83d] border-[3px] border-[#141414] shadow-[0_3px_0_#141414] flex items-center justify-center text-xl select-none shrink-0">
           🐤
         </div>
-        <div>
+        <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
             <h1 class="text-xl sm:text-2xl font-black tracking-tight text-[#141414] leading-none">
-              SUPER CHICK 街机换装工坊
+              SUPER CHICK<span class="btn-text-long"> 街机换装工坊</span>
             </h1>
-            <span class="px-2 py-0.5 text-[11px] font-black bg-[#141414] text-[#ffd83d] rounded-md tracking-wide">
+            <span class="brand-ver px-2 py-0.5 text-[11px] font-black bg-[#141414] text-[#ffd83d] rounded-md tracking-wide">
               v2.0
             </span>
           </div>
-          <div class="flex items-center gap-2 mt-1 text-xs font-bold text-[#685f51]">
+          <div class="brand-sub flex items-center gap-2 mt-1 text-xs font-bold text-[#685f51]">
             <span>6+1 独立槽位</span>
             <span aria-hidden="true">·</span>
             <span>10 套主题羁绊</span>
@@ -408,26 +567,26 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-2 w-full sm:w-auto">
+      <div class="header-actions flex items-center gap-2 w-full sm:w-auto">
         <a id="btn-go-fight" href="super_chick_fight.html" class="comic-btn !bg-[#ff74c6] flex-1 sm:flex-none justify-center px-3 py-2 text-xs sm:text-sm flex items-center gap-1.5 no-underline">
-          <span>⚔️</span><span>带着穿搭去格斗</span>
+          <span>⚔️</span><span class="btn-text-long">带着穿搭去格斗</span><span class="btn-text-short">格斗</span>
         </a>
         <button id="btn-sound" class="comic-btn px-3 py-2 text-xs sm:text-sm flex items-center gap-1.5 shrink-0" type="button">
           <span id="sound-icon">🔊</span>
           <span id="sound-label" class="hidden sm:inline">音效开</span>
         </button>
         <button id="btn-export" class="comic-btn !bg-[#2ec995] !text-[#073324] flex-1 sm:flex-none justify-center px-3.5 py-2 text-xs sm:text-sm flex items-center gap-1.5" type="button">
-          <span>📸</span><span>导出角色卡</span>
+          <span>📸</span><span class="btn-text-long">导出角色卡</span><span class="btn-text-short">存图</span>
         </button>
       </div>
     </header>
 
     <!-- 主工作区 -->
-    <main class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+    <main class="studio-main grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
       <!-- 左侧：舞台 + 参考切换 + 动作控制 + 属性羁绊 -->
-      <section class="md:col-span-5 flex flex-col gap-3.5">
+      <section class="stage-col md:col-span-5 flex flex-col gap-3.5">
         <!-- 视图切换条 -->
-        <div class="flex items-center justify-between gap-2">
+        <div class="stage-topbar flex items-center justify-between gap-2">
           <div class="seg-bar" role="tablist" aria-label="舞台视图">
             <button data-view="stage" class="view-btn seg-btn active" type="button" role="tab" aria-selected="true">🎮 动态舞台</button>
             <button data-view="gallery" class="view-btn seg-btn" type="button" role="tab" aria-selected="false">🖼️ 原画参考</button>
@@ -647,7 +806,7 @@
             <button data-mode="slow" class="mode-btn comic-btn py-2 px-1 text-[11px] sm:text-xs tabular-nums" type="button">🐢 慢放</button>
           </div>
 
-          <div class="flex items-center gap-3 bg-[#fff6dc] rounded-xl px-3 py-2">
+          <div class="speed-control-row flex items-center gap-3 bg-[#fff6dc] rounded-xl px-3 py-2">
             <button id="btn-play-pause" class="comic-btn !bg-[#ff7a22] !text-white w-8 h-8 rounded-lg flex items-center justify-center text-xs shrink-0" title="播放/暂停" type="button">
               ⏸
             </button>
@@ -669,7 +828,7 @@
           </div>
 
           <!-- 背景快捷切换 -->
-          <div class="flex items-center justify-between gap-2 pt-0.5 flex-wrap">
+          <div class="bg-control-row flex items-center justify-between gap-2 pt-0.5 flex-wrap">
             <span class="text-[11px] font-bold text-[#685f51]">背景</span>
             <div id="bg-bar" class="flex items-center gap-1.5 flex-wrap"></div>
           </div>
@@ -677,12 +836,12 @@
       </section>
 
       <!-- 右侧：实时战力评分 + 6+1 独立槽位衣柜 -->
-      <section class="md:col-span-7 flex flex-col gap-4">
+      <section class="wardrobe-col md:col-span-7 flex flex-col gap-4">
         <!-- 属性与套装羁绊评分卡 -->
-        <div class="studio-panel accent-pink p-4 flex flex-col gap-3">
-          <div class="flex items-center justify-between gap-3 flex-wrap">
+        <div class="stats-card studio-panel accent-pink p-4 flex flex-col gap-3">
+          <div class="stats-top flex items-center justify-between gap-3 flex-wrap">
             <div class="flex items-center gap-3">
-              <div class="px-3 py-1.5 rounded-xl bg-[#141414] text-[#ffd83d] flex items-baseline gap-1.5 tabular-nums">
+              <div class="lv-pill px-3 py-1.5 rounded-xl bg-[#141414] text-[#ffd83d] flex items-baseline gap-1.5 tabular-nums">
                 <span class="text-[10px] font-bold tracking-wider">LV</span>
                 <span id="stat-lv" class="text-xl font-black leading-none">64</span>
               </div>
@@ -696,14 +855,14 @@
             </div>
 
             <div class="flex items-center gap-1.5 flex-wrap">
-              <button id="btn-reset-default" class="comic-btn !bg-[#ff74c6] px-2.5 py-1.5 text-xs" type="button">↺ 默认</button>
-              <button id="btn-random-set" class="comic-btn !bg-[#e0f2fe] !text-[#075985] px-2.5 py-1.5 text-xs" type="button">✨ 随机整套</button>
-              <button id="btn-random" class="comic-btn !bg-[#ffd83d] px-3 py-1.5 text-xs" type="button">🎲 盲盒混搭</button>
+              <button id="btn-reset-default" class="comic-btn !bg-[#ff74c6] px-2.5 py-1.5 text-xs" type="button">↺<span class="btn-text-long"> 默认</span></button>
+              <button id="btn-random-set" class="comic-btn !bg-[#e0f2fe] !text-[#075985] px-2.5 py-1.5 text-xs" type="button">✨<span class="btn-text-long"> 随机整套</span><span class="btn-text-short"> 套装</span></button>
+              <button id="btn-random" class="comic-btn !bg-[#ffd83d] px-3 py-1.5 text-xs" type="button">🎲<span class="btn-text-long"> 盲盒混搭</span><span class="btn-text-short"> 随机</span></button>
             </div>
           </div>
 
           <!-- 三维属性条 -->
-          <div class="grid grid-cols-3 gap-3 bg-[#fff9ec] rounded-xl px-3.5 py-2.5">
+          <div class="stats-bars-grid grid grid-cols-3 gap-3 bg-[#fff9ec] rounded-xl px-3.5 py-2.5">
             <div class="flex flex-col gap-1">
               <div class="flex justify-between text-[11px] font-bold">
                 <span class="text-[#0369a1]">速度</span>
@@ -735,7 +894,7 @@
         </div>
 
         <!-- 衣柜主体 -->
-        <div class="studio-panel p-4 sm:p-5 flex flex-col gap-3.5">
+        <div class="wardrobe-panel studio-panel p-4 sm:p-5 flex flex-col gap-3.5">
           <!-- 当前已穿戴速览条 -->
           <div id="equipped-strip" class="flex items-center gap-1.5 flex-wrap pb-2.5 border-b border-[#efe6d2]"></div>
 

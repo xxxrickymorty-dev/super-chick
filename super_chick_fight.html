@@ -638,6 +638,378 @@
       letter-spacing: 0.04em;
     }
     .start-btn:hover { transform: translateY(-1px); }
+
+    /* =====================================================================
+       手机横屏 MOBA 布局（王者荣耀风格：左方向滚轮 + 右侧 4 键 + 1 大招）
+       ===================================================================== */
+    .moba-controls {
+      display: none;
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
+      touch-action: none;
+    }
+    .joy-zone {
+      position: absolute;
+      left: max(18px, env(safe-area-inset-left, 0px));
+      bottom: max(16px, env(safe-area-inset-bottom, 0px));
+      width: 126px;
+      height: 126px;
+      pointer-events: auto;
+      touch-action: none;
+    }
+    .joy-base {
+      position: relative;
+      width: 126px;
+      height: 126px;
+      border-radius: 50%;
+      background: rgba(20, 20, 20, 0.28);
+      border: 3px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(4px);
+    }
+    .joy-arrow {
+      position: absolute;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 11px;
+      font-weight: 900;
+      pointer-events: none;
+    }
+    .joy-arrow.u { top: 6px; left: 50%; transform: translateX(-50%); }
+    .joy-arrow.d { bottom: 6px; left: 50%; transform: translateX(-50%); }
+    .joy-arrow.l { left: 8px; top: 50%; transform: translateY(-50%); }
+    .joy-arrow.r { right: 8px; top: 50%; transform: translateY(-50%); }
+    .joy-knob {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 54px;
+      height: 54px;
+      margin-left: -27px;
+      margin-top: -27px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff7d1, #ffd83d);
+      border: 3px solid var(--ink-1);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+      pointer-events: none;
+      transition: transform 0.08s ease-out;
+    }
+    .joy-jump-mini {
+      position: absolute;
+      left: 136px;
+      bottom: 8px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(46, 201, 149, 0.9);
+      border: 2.5px solid var(--ink-1);
+      box-shadow: 0 3px 0 var(--ink-1);
+      color: #053324;
+      font-weight: 900;
+      font-size: 12px;
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+    .joy-jump-mini:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink-1); }
+
+    /* 王者荣耀弧形 4 攻击键 + 1 大招按钮 */
+    .skill-wheel {
+      position: absolute;
+      right: max(18px, env(safe-area-inset-right, 0px));
+      bottom: max(14px, env(safe-area-inset-bottom, 0px));
+      width: 226px;
+      height: 206px;
+      pointer-events: none;
+    }
+    .mbtn {
+      position: absolute;
+      border-radius: 50%;
+      border: 3px solid var(--ink-1);
+      box-shadow: 0 4px 0 rgba(20, 20, 20, 0.85), 0 6px 14px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+      font-weight: 900;
+      color: var(--ink-1);
+      pointer-events: auto;
+      cursor: pointer;
+      touch-action: none;
+      overflow: hidden;
+      padding: 0;
+      line-height: 1.05;
+      transition: transform 0.06s ease;
+    }
+    .mbtn:active, .mbtn.pressed {
+      transform: scale(0.92) translateY(2px);
+    }
+    .mbtn .m-ico { font-size: 17px; line-height: 1; }
+    .mbtn .m-txt { font-size: 10px; margin-top: 2px; white-space: nowrap; }
+    .mbtn .m-cd {
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 20, 20, 0.56);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .mbtn .m-cd.show { opacity: 1; }
+
+    /* 主普攻按钮（右下最大） */
+    .mbtn.atk {
+      right: 6px;
+      bottom: 6px;
+      width: 82px;
+      height: 82px;
+      background: radial-gradient(circle at 35% 30%, #ff8a65, #ff3545);
+      color: #ffffff;
+    }
+    .mbtn.atk .m-ico { font-size: 26px; }
+    .mbtn.atk .m-txt { font-size: 12px; }
+
+    /* 技能1：格挡（左下方） */
+    .mbtn.guard {
+      right: 108px;
+      bottom: 4px;
+      width: 54px;
+      height: 54px;
+      background: radial-gradient(circle at 35% 30%, #b3ecff, #38bdf8);
+      color: #06314a;
+    }
+    /* 技能2：特技（斜左上） */
+    .mbtn.skill {
+      right: 118px;
+      bottom: 70px;
+      width: 58px;
+      height: 58px;
+      background: radial-gradient(circle at 35% 30%, #c4f0ff, #0ea5e9);
+      color: #ffffff;
+    }
+    /* 技能3：变装 Burst（左上弧，与大招留出清晰间距） */
+    .mbtn.trans {
+      right: 80px;
+      bottom: 136px;
+      width: 56px;
+      height: 56px;
+      background: radial-gradient(circle at 35% 30%, #e9d5ff, #9333ea);
+      color: #ffffff;
+    }
+    .mbtn.trans.ready {
+      background: radial-gradient(circle at 35% 30%, #fff0a0, #ff74c6);
+      color: #141414;
+      animation: pulseGlow 0.85s infinite alternate;
+    }
+    /* 独立大招按钮（右上角醒目金色大圆） */
+    .mbtn.ult {
+      right: 2px;
+      bottom: 104px;
+      width: 68px;
+      height: 68px;
+      background: radial-gradient(circle at 35% 30%, #fff6b3, #f59e0b);
+      color: #141414;
+    }
+    .mbtn.ult .m-ico { font-size: 22px; }
+    .mbtn.ult .m-txt { font-size: 11px; }
+    .mbtn.ult.ready {
+      background: radial-gradient(circle at 35% 30%, #fffbe0, #ff9900);
+      box-shadow: 0 4px 0 var(--ink-1), 0 0 18px rgba(255, 200, 0, 0.92);
+      animation: pulseGlow 0.75s infinite alternate;
+    }
+
+    /* 竖屏旋转提示层 */
+    .rotate-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(20, 20, 20, 0.88);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 24px;
+      text-align: center;
+    }
+    @keyframes phoneTilt {
+      0%, 100% { transform: rotate(0deg); }
+      45%, 65% { transform: rotate(-90deg); }
+    }
+    .phone-ico {
+      font-size: 54px;
+      display: inline-block;
+      animation: phoneTilt 2.2s ease-in-out infinite;
+    }
+    .rotate-overlay h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--yellow);
+    }
+    .rotate-overlay p {
+      margin: 0;
+      font-size: 13px;
+      color: #e5e7eb;
+      max-width: 280px;
+      line-height: 1.5;
+    }
+
+    /* 仅在手机竖屏且未选择强制横屏/竖屏继续时显示提示 */
+    @media (max-width: 767px) and (orientation: portrait) {
+      body:not(.force-landscape):not(.allow-portrait) .rotate-overlay {
+        display: flex;
+      }
+      body.allow-portrait .moba-controls {
+        display: block;
+      }
+      body.allow-portrait .controls-bar {
+        display: none;
+      }
+    }
+
+    /* 手机横屏全屏沉浸模式（原生横屏 OR CSS 90°强制横屏） */
+    @media (max-height: 540px) and (orientation: landscape) {
+      html, body { height: 100dvh; overflow: hidden; padding: 0 !important; }
+      .app {
+        position: relative;
+        width: 100vw;
+        height: 100dvh;
+        max-width: none;
+        gap: 0;
+      }
+      header {
+        position: fixed;
+        top: 6px;
+        right: max(10px, env(safe-area-inset-right, 0px));
+        z-index: 35;
+        gap: 6px;
+        width: auto;
+      }
+      header .brand { display: none; }
+      header .top-actions { width: auto; display: flex; gap: 5px; }
+      header .top-actions .btn { padding: 4px 8px; font-size: 10px; border-radius: 9px; border-width: 2px; box-shadow: 0 2px 0 var(--ink-1); }
+      .hud {
+        position: fixed;
+        top: 6px;
+        left: max(10px, env(safe-area-inset-left, 0px));
+        right: 255px;
+        z-index: 30;
+        padding: 5px 9px;
+        gap: 8px;
+        border-radius: 12px;
+        border-top-width: 3px;
+        background: rgba(255, 253, 248, 0.88);
+        backdrop-filter: blur(4px);
+      }
+      .bar-wrap { height: 10px; border-width: 2px; }
+      .mini-track { height: 5px; }
+      .timer-box { width: 38px; height: 28px; font-size: 16px; border-radius: 8px; }
+      .round-label { display: none; }
+      .form-pill { font-size: 10px; padding: 1px 5px; }
+      .p-badge { font-size: 9px; padding: 1px 4px; }
+      .pip { width: 8px; height: 8px; border-width: 1.5px; }
+      .arena-wrap {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100dvh;
+        aspect-ratio: auto;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      canvas#game-canvas {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .controls-bar { display: none !important; }
+      .moba-controls { display: block !important; }
+      .modal-card { max-height: 94dvh; padding: 12px 14px; gap: 8px; }
+    }
+
+    /* CSS 90° 强制横屏（解决 iOS/微信锁定竖屏无法自动旋转） */
+    body.force-landscape {
+      position: fixed;
+      top: 0;
+      left: 100vw;
+      width: 100dvh !important;
+      height: 100vw !important;
+      min-height: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      transform-origin: top left;
+      transform: rotate(90deg);
+    }
+    body.force-landscape .app {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      gap: 0;
+    }
+    body.force-landscape header {
+      position: fixed;
+      top: 6px;
+      right: 10px;
+      z-index: 35;
+      gap: 5px;
+      width: auto;
+    }
+    body.force-landscape header .brand { display: none; }
+    body.force-landscape header .top-actions { width: auto; display: flex; gap: 5px; }
+    body.force-landscape header .top-actions .btn { padding: 4px 8px; font-size: 10px; border-radius: 9px; border-width: 2px; box-shadow: 0 2px 0 var(--ink-1); }
+    body.force-landscape .hud {
+      position: fixed;
+      top: 6px;
+      left: 10px;
+      right: 255px;
+      z-index: 30;
+      padding: 5px 9px;
+      gap: 8px;
+      border-radius: 12px;
+      border-top-width: 3px;
+      background: rgba(255, 253, 248, 0.88);
+    }
+    body.force-landscape .bar-wrap { height: 10px; border-width: 2px; }
+    body.force-landscape .mini-track { height: 5px; }
+    body.force-landscape .timer-box { width: 38px; height: 28px; font-size: 16px; border-radius: 8px; }
+    body.force-landscape .round-label { display: none; }
+    body.force-landscape .form-pill { font-size: 10px; padding: 1px 5px; }
+    body.force-landscape .p-badge { font-size: 9px; padding: 1px 4px; }
+    body.force-landscape .pip { width: 8px; height: 8px; border-width: 1.5px; }
+    body.force-landscape .arena-wrap {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    body.force-landscape canvas#game-canvas {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    body.force-landscape .controls-bar { display: none !important; }
+    body.force-landscape .moba-controls { display: block !important; position: fixed; inset: 0; }
+    body.force-landscape .overlay { position: fixed; inset: 0; }
+    body.force-landscape .modal-card { max-height: 92vw; padding: 12px 14px; gap: 8px; }
+    body.force-landscape .prep-grid { grid-template-columns: 1.35fr 1fr; }
+    body.force-landscape .rotate-overlay { display: none !important; }
     .start-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink-1); }
 
     .result-box {
@@ -666,10 +1038,11 @@
         </div>
       </div>
       <div class="top-actions">
-        <a href="super_chick.html" class="btn">← 换装工坊</a>
-        <button id="btn-prep" class="btn primary" type="button">🎒 整备配装</button>
-        <button id="btn-hitbox" class="btn" type="button">Hitbox</button>
-        <button id="btn-sound" class="btn" type="button">🔊 音效开</button>
+        <a href="super_chick.html" class="btn">← 工坊</a>
+        <button id="btn-prep" class="btn primary" type="button">🎒 整备</button>
+        <button id="btn-hitbox" class="btn" type="button">Box</button>
+        <button id="btn-sound" class="btn" type="button">🔊</button>
+        <button id="btn-rotate-toggle" class="btn" type="button" title="横竖屏切换">⇄</button>
       </div>
     </header>
 
@@ -793,7 +1166,57 @@
       </div>
     </div>
 
-    <!-- 底部虚拟键位（键盘提示 + 触控/鼠标可点） -->
+    <!-- 王者荣耀风格手机触控层：左侧方向滚轮 + 右侧 4 攻击键 + 1 大招按钮 -->
+    <div id="moba-controls" class="moba-controls" aria-label="手机虚拟摇杆与技能盘">
+      <!-- 左侧方向滚轮 -->
+      <div class="joy-zone" id="joy-zone">
+        <div class="joy-base">
+          <span class="joy-arrow u">▲</span>
+          <span class="joy-arrow d">▼</span>
+          <span class="joy-arrow l">◀</span>
+          <span class="joy-arrow r">▶</span>
+          <div class="joy-knob" id="joy-knob"></div>
+        </div>
+        <button class="joy-jump-mini" data-tap="jump" type="button">跳</button>
+      </div>
+
+      <!-- 右侧弧形：普攻 + 特技 + 格挡 + 变装 + 大招 -->
+      <div class="skill-wheel">
+        <button class="mbtn ult" id="moba-ult" data-tap="ult" type="button">
+          <span class="m-ico">💥</span>
+          <span class="m-txt" id="mlbl-ult">大招</span>
+          <div class="m-cd" id="mcd-ult"></div>
+        </button>
+        <button class="mbtn trans" id="moba-trans" data-tap="transform" type="button">
+          <span class="m-ico">🔄</span>
+          <span class="m-txt">变装</span>
+        </button>
+        <button class="mbtn skill" id="moba-skill" data-tap="skill" type="button">
+          <span class="m-ico">⚡</span>
+          <span class="m-txt" id="mlbl-skill">特技</span>
+          <div class="m-cd" id="mcd-skill"></div>
+        </button>
+        <button class="mbtn guard" id="moba-guard" data-hold="guard" type="button">
+          <span class="m-ico">🛡️</span>
+          <span class="m-txt">格挡</span>
+        </button>
+        <button class="mbtn atk" id="moba-atk" data-tap="attack" type="button">
+          <span class="m-ico">👊</span>
+          <span class="m-txt" id="mlbl-atk">普攻</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 竖屏旋转引导层 -->
+    <div id="rotate-overlay" class="rotate-overlay" role="dialog" aria-label="横屏游玩提示">
+      <div class="phone-ico">📱</div>
+      <h2>横屏游玩体验最佳</h2>
+      <p>左侧方向滚轮走位（上推跳跃 / 下拉格挡），右侧 4 攻击键 + 金色大招键。</p>
+      <button id="btn-force-landscape" class="start-btn" style="max-width:240px" type="button">🔄 一键横屏开战</button>
+      <button id="btn-allow-portrait" class="btn dark" type="button">先在竖屏继续</button>
+    </div>
+
+    <!-- 底部虚拟键位（桌面键盘提示） -->
     <div class="controls-bar">
       <div class="pad-group">
         <button class="vkey" data-hold="left" type="button"><span class="k-cap">A</span><span class="k-name">左移</span></button>
@@ -1316,8 +1739,113 @@
       if (KEY_MAP[e.code]) keys[KEY_MAP[e.code]] = false;
     });
 
-    document.querySelectorAll('.vkey').forEach((btn) => {
+    document.querySelectorAll('.vkey, .mbtn, .joy-jump-mini').forEach((btn) => {
       btn.addEventListener('contextmenu', (e) => e.preventDefault());
+    });
+
+    // 王者荣耀风格：左侧方向滚轮（多点触控 + 强制90°横屏坐标自动修正）
+    (() => {
+      const zone = document.getElementById('joy-zone');
+      const knob = document.getElementById('joy-knob');
+      if (!zone || !knob) return;
+      let activeId = null;
+      let originX = 0;
+      let originY = 0;
+      let jumpTriggered = false;
+      const MAX_R = 40;
+
+      function updateJoy(clientX, clientY) {
+        let dx = clientX - originX;
+        let dy = clientY - originY;
+        if (document.body.classList.contains('force-landscape')) {
+          const rdx = dy;
+          const rdy = -dx;
+          dx = rdx;
+          dy = rdy;
+        }
+        const dist = Math.hypot(dx, dy);
+        if (dist > MAX_R) {
+          dx = (dx / dist) * MAX_R;
+          dy = (dy / dist) * MAX_R;
+        }
+        knob.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+        keys.left = dx < -13;
+        keys.right = dx > 13;
+        keys.guard = dy > 26;
+        if (dy < -25 && !jumpTriggered) {
+          jumpTriggered = true;
+          if (gamePhase === 'fight') queuedActions.push('jump');
+        } else if (dy > -12) {
+          jumpTriggered = false;
+        }
+      }
+
+      function resetJoy() {
+        activeId = null;
+        jumpTriggered = false;
+        keys.left = false;
+        keys.right = false;
+        keys.guard = false;
+        knob.style.transform = 'translate(0px, 0px)';
+      }
+
+      zone.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.joy-jump-mini')) return;
+        e.preventDefault();
+        if (activeId !== null) return;
+        activeId = e.pointerId;
+        const rect = zone.getBoundingClientRect();
+        originX = rect.left + rect.width / 2;
+        originY = rect.top + rect.height / 2;
+        zone.setPointerCapture?.(e.pointerId);
+        updateJoy(e.clientX, e.clientY);
+      });
+      zone.addEventListener('pointermove', (e) => {
+        if (e.pointerId !== activeId) return;
+        e.preventDefault();
+        updateJoy(e.clientX, e.clientY);
+      });
+      zone.addEventListener('pointerup', (e) => {
+        if (e.pointerId === activeId) resetJoy();
+      });
+      zone.addEventListener('pointercancel', (e) => {
+        if (e.pointerId === activeId) resetJoy();
+      });
+    })();
+
+    // 横屏切换 / 全屏方向锁定
+    async function enterForceLandscape() {
+      try {
+        if (document.documentElement.requestFullscreen) {
+          await document.documentElement.requestFullscreen().catch(() => {});
+        }
+        if (screen.orientation?.lock) {
+          await screen.orientation.lock('landscape').catch(() => {});
+        }
+      } catch (_) {}
+      // 若浏览器不支持或处于竖屏锁，启用 CSS 90° 强制横屏
+      if (window.innerHeight > window.innerWidth) {
+        document.body.classList.add('force-landscape');
+        document.body.classList.remove('allow-portrait');
+      }
+    }
+    document.getElementById('btn-force-landscape')?.addEventListener('click', enterForceLandscape);
+    document.getElementById('btn-allow-portrait')?.addEventListener('click', () => {
+      document.body.classList.add('allow-portrait');
+    });
+    document.getElementById('btn-rotate-toggle')?.addEventListener('click', () => {
+      if (document.body.classList.contains('force-landscape')) {
+        document.body.classList.remove('force-landscape');
+      } else {
+        enterForceLandscape();
+      }
+    });
+    window.addEventListener('orientationchange', () => {
+      setTimeout(() => {
+        if (window.innerWidth > window.innerHeight) {
+          document.body.classList.remove('force-landscape');
+        }
+      }, 200);
     });
     document.querySelectorAll('[data-hold]').forEach((btn) => {
       const k = btn.dataset.hold;
@@ -2580,6 +3108,9 @@
       document.getElementById('lbl-j').textContent = f1.labels.j;
       document.getElementById('lbl-k').textContent = f1.labels.k;
       document.getElementById('lbl-l').textContent = f1.labels.l;
+      document.getElementById('mlbl-atk').textContent = f1.labels.j.slice(0, 2);
+      document.getElementById('mlbl-skill').textContent = f1.labels.k.slice(0, 2);
+      document.getElementById('mlbl-ult').textContent = '大招';
       document.getElementById('hud-round').textContent = `ROUND ${roundNum}`;
       document.querySelectorAll('#p1-pips .pip').forEach((el, i) => el.classList.toggle('won', i < p1Wins));
       document.querySelectorAll('#p2-pips .pip').forEach((el, i) => el.classList.toggle('won', i < p2Wins));
@@ -2607,6 +3138,30 @@
       document.getElementById('cd-k').style.transform = `scaleY(${Math.min(1, p1.skillCd / maxCdK).toFixed(3)})`;
       document.getElementById('cd-l').style.transform = `scaleY(${p1.energy >= 60 ? 0 : (1 - p1.energy / 60).toFixed(3)})`;
       document.getElementById('btn-vkey-trans').classList.toggle('ready', p1.energy >= 50);
+
+      // 同步 MOBA 技能盘冷却与能量态
+      const mCdSkill = document.getElementById('mcd-skill');
+      if (mCdSkill) {
+        if (p1.skillCd > 0.05) {
+          mCdSkill.textContent = p1.skillCd.toFixed(1);
+          mCdSkill.classList.add('show');
+        } else {
+          mCdSkill.classList.remove('show');
+        }
+      }
+      const mCdUlt = document.getElementById('mcd-ult');
+      const mBtnUlt = document.getElementById('moba-ult');
+      if (mCdUlt && mBtnUlt) {
+        const readyUlt = p1.energy >= 60;
+        mBtnUlt.classList.toggle('ready', readyUlt);
+        if (!readyUlt) {
+          mCdUlt.textContent = `${Math.floor(p1.energy)}%`;
+          mCdUlt.classList.add('show');
+        } else {
+          mCdUlt.classList.remove('show');
+        }
+      }
+      document.getElementById('moba-trans')?.classList.toggle('ready', p1.energy >= 50);
     }
 
     // 顶部按钮事件
@@ -2628,7 +3183,7 @@
     };
     document.getElementById('btn-sound').onclick = (e) => {
       const on = SFX.toggle();
-      e.currentTarget.textContent = on ? '🔊 音效开' : '🔇 已静音';
+      e.currentTarget.textContent = on ? '🔊' : '🔇';
     };
 
     // 启动主循环

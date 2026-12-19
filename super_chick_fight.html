@@ -388,7 +388,7 @@
       to   { box-shadow: 0 3px 0 var(--ink-1), 0 0 14px rgba(255, 116, 198, 0.78); }
     }
 
-    /* 整备/结算浮层（全屏居中，避免手机端被压缩进窄舞台框） */
+    /* 结算浮层（全屏居中，避免手机端被压缩进窄舞台框） */
     .overlay {
       position: fixed;
       inset: 0;
@@ -418,26 +418,6 @@
       flex-direction: column;
       gap: 12px;
       -webkit-overflow-scrolling: touch;
-    }
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .modal-head h2 {
-      margin: 0;
-      font-size: 19px;
-      font-weight: 900;
-    }
-    .prep-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 14px;
-    }
-    @media (max-width: 760px) {
-      .prep-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       body { padding: 8px 10px calc(16px + env(safe-area-inset-bottom, 0px)); }
@@ -507,120 +487,9 @@
       .vkey .k-cap { display: none; }
       .vkey .k-name { font-size: 12px; margin-top: 0; white-space: nowrap; }
       .modal-card { padding: 14px; border-radius: 20px; border-width: 3.5px; }
-      .modal-head h2 { font-size: 16px; }
-      .form-choice { padding: 7px 4px; font-size: 11px; }
       .start-btn { padding: 11px; font-size: 15px; }
-    }
-
-    .panel-soft {
-      background: #fff7e6;
-      border-radius: 16px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .sec-label {
-      font-size: 11px;
-      font-weight: 900;
-      color: var(--ink-3);
-      letter-spacing: 0.04em;
-    }
-    .form-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-    .form-choice {
-      border: 2px solid transparent;
-      border-radius: 12px;
-      background: #ffffff;
-      box-shadow: 0 2px 6px rgba(20, 20, 20, 0.06);
-      padding: 8px 6px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 12px;
-      color: var(--ink-1);
-      transition: all 0.12s ease;
-    }
-    .form-choice:hover { transform: translateY(-1px); }
-    .form-choice.selected {
-      border: 2.5px solid var(--ink-1);
-      background: var(--yellow);
-      box-shadow: 0 3px 0 var(--ink-1);
-    }
-    .form-choice .sub {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--ink-2);
-    }
-
-    .gear-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-    }
-    .gear-slot {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .gear-slot select {
-      border: 2px solid #dfd3b8;
-      border-radius: 10px;
-      background: #ffffff;
-      color: var(--ink-1);
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 6px 8px;
-      cursor: pointer;
-      outline: none;
-    }
-    .gear-slot select:focus {
-      border-color: var(--ink-1);
-    }
-
-    .stat-kv {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-    .kv-box {
-      background: #ffffff;
-      border-radius: 10px;
-      padding: 6px 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ink-3);
-    }
-    .kv-box strong {
-      font-size: 14px;
-      font-weight: 900;
-      color: var(--ink-1);
-    }
-    .synergy-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 900;
-      background: #fef3c7;
-      color: #92400e;
-    }
-    .synergy-pill.off {
-      background: #ede6d6;
-      color: var(--ink-3);
+      .net-bar { padding: 6px 9px; gap: 6px; }
+      .net-bar .btn { padding: 5px 9px; }
     }
 
     .start-btn {
@@ -695,26 +564,100 @@
       pointer-events: none;
       transition: transform 0.08s ease-out;
     }
-    .joy-jump-mini {
-      position: absolute;
-      left: 136px;
-      bottom: 8px;
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: rgba(46, 201, 149, 0.9);
-      border: 2.5px solid var(--ink-1);
-      box-shadow: 0 3px 0 var(--ink-1);
-      color: #053324;
-      font-weight: 900;
-      font-size: 12px;
-      pointer-events: auto;
+    /* 联机 1v1 建房条 */
+    .net-bar {
+      background: var(--surface);
+      border-radius: 16px;
+      box-shadow: var(--shadow-soft);
+      padding: 7px 12px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      touch-action: none;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .joy-jump-mini:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink-1); }
+    .net-main {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .net-title {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--ink-1);
+      white-space: nowrap;
+    }
+    .net-status {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink-3);
+      white-space: nowrap;
+    }
+    .net-ping {
+      padding: 2px 7px;
+      border-radius: 8px;
+      font-size: 10px;
+      font-weight: 900;
+      background: #d1fae5;
+      color: #065f46;
+      font-variant-numeric: tabular-nums;
+    }
+    .net-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .net-bar .btn {
+      padding: 6px 11px;
+      font-size: 11px;
+      border-radius: 10px;
+      box-shadow: 0 2.5px 0 var(--ink-1);
+      white-space: nowrap;
+    }
+    .net-input {
+      width: 86px;
+      padding: 6px 8px;
+      border: 2px solid #dfd3b8;
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--ink-1);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 900;
+      text-align: center;
+      outline: none;
+    }
+    .net-input:focus { border-color: var(--ink-1); }
+    .net-room-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      color: #065f46;
+      font-size: 11px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .net-room-info b {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15px;
+      letter-spacing: 0.06em;
+    }
+    .net-room-info span { opacity: 0.8; font-size: 10px; }
+    #net-https-hint {
+      display: none;
+      width: 100%;
+      font-size: 10px;
+      font-weight: 700;
+      color: #92400e;
+      background: #fef3c7;
+      border-radius: 8px;
+      padding: 5px 7px;
+    }
 
     /* 王者荣耀弧形 4 攻击键 + 1 大招按钮 */
     .skill-wheel {
@@ -937,6 +880,24 @@
       .controls-bar { display: none !important; }
       .moba-controls { display: block !important; }
       .modal-card { max-height: 94dvh; padding: 12px 14px; gap: 8px; }
+      .net-bar {
+        position: fixed;
+        top: 61px;
+        left: max(10px, env(safe-area-inset-left, 0px));
+        z-index: 32;
+        padding: 4px 8px;
+        gap: 6px;
+        border-radius: 12px;
+        background: rgba(255, 253, 248, 0.88);
+        backdrop-filter: blur(4px);
+        box-shadow: none;
+      }
+      .net-bar .btn { padding: 3px 7px; font-size: 10px; border-width: 2px; border-radius: 8px; box-shadow: 0 2px 0 var(--ink-1); }
+      .net-input { width: 62px; padding: 3px 5px; font-size: 10px; border-radius: 8px; border-width: 2px; }
+      .net-title, .net-status { font-size: 10px; }
+      .net-room-info { padding: 3px 7px; font-size: 10px; border-radius: 8px; }
+      .net-room-info b { font-size: 12px; }
+      .net-room-info span { font-size: 9px; }
     }
 
     /* CSS 90° 强制横屏（解决 iOS/微信锁定竖屏无法自动旋转） */
@@ -1008,7 +969,24 @@
     body.force-landscape .moba-controls { display: block !important; position: fixed; inset: 0; }
     body.force-landscape .overlay { position: fixed; inset: 0; }
     body.force-landscape .modal-card { max-height: 92vw; padding: 12px 14px; gap: 8px; }
-    body.force-landscape .prep-grid { grid-template-columns: 1.35fr 1fr; }
+    body.force-landscape .net-bar {
+      position: fixed;
+      top: 61px;
+      left: 10px;
+      z-index: 32;
+      padding: 4px 8px;
+      gap: 6px;
+      border-radius: 12px;
+      background: rgba(255, 253, 248, 0.88);
+      backdrop-filter: blur(4px);
+      box-shadow: none;
+    }
+    body.force-landscape .net-bar .btn { padding: 3px 7px; font-size: 10px; border-width: 2px; border-radius: 8px; box-shadow: 0 2px 0 var(--ink-1); }
+    body.force-landscape .net-input { width: 62px; padding: 3px 5px; font-size: 10px; border-radius: 8px; border-width: 2px; }
+    body.force-landscape .net-title, body.force-landscape .net-status { font-size: 10px; }
+    body.force-landscape .net-room-info { padding: 3px 7px; font-size: 10px; border-radius: 8px; }
+    body.force-landscape .net-room-info b { font-size: 12px; }
+    body.force-landscape .net-room-info span { font-size: 9px; }
     body.force-landscape .rotate-overlay { display: none !important; }
     .start-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink-1); }
 
@@ -1039,10 +1017,8 @@
       </div>
       <div class="top-actions">
         <a href="super_chick.html" class="btn">← 工坊</a>
-        <button id="btn-prep" class="btn primary" type="button">🎒 整备</button>
         <button id="btn-hitbox" class="btn" type="button">Box</button>
         <button id="btn-sound" class="btn" type="button">🔊</button>
-        <span id="ping-badge" style="display:none; padding:4px 8px; border-radius:9px; font-size:10px; font-weight:900; background:#d1fae5; color:#065f46; font-variant-numeric:tabular-nums">24ms</span>
         <button id="btn-rotate-toggle" class="btn" type="button" title="横竖屏切换">⇄</button>
       </div>
     </header>
@@ -1091,93 +1067,31 @@
       </div>
     </div>
 
+    <!-- 联机 1v1 建房条：装扮来自换装工坊，进页即开打；建房 → 好友进房 → 自动开战 -->
+    <div id="net-bar" class="net-bar">
+      <div class="net-main">
+        <span class="net-title">🌐 联机 1v1</span>
+        <span id="net-status" class="net-status">单机对战</span>
+        <span id="ping-badge" class="net-ping" style="display:none">24ms</span>
+      </div>
+      <div id="net-lobby-controls" class="net-controls">
+        <button id="btn-net-create" type="button" class="btn accent">👥 建房</button>
+        <input id="net-room-input" class="net-input" type="text" inputmode="numeric" maxlength="4" placeholder="4位房号" />
+        <button id="btn-net-join" type="button" class="btn active">🔑 进房</button>
+      </div>
+      <div id="net-room-panel" class="net-controls" style="display:none">
+        <span class="net-room-info">房号 <b id="net-room-code">----</b><span id="net-role-label"></span></span>
+        <button id="btn-net-copy" type="button" class="btn mint">复制链接</button>
+        <button id="btn-net-leave" type="button" class="btn">退出</button>
+      </div>
+      <div id="net-https-hint">
+        当前为 HTTPS 页面，点击 <a href="http://116.62.37.161:8080/chick/super_chick_fight.html" style="color:#b45309; font-weight:900">打开国内极速联机版</a> 即可低延迟对战！
+      </div>
+    </div>
+
     <!-- 战斗舞台 -->
     <div class="arena-wrap">
       <canvas id="game-canvas" width="1000" height="520"></canvas>
-
-      <!-- 战前整备与选角弹窗 -->
-      <div id="prep-overlay" class="overlay">
-        <div class="modal-card">
-          <div class="modal-head">
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap">
-              <h2>🎮 战前整备 & 形态配置</h2>
-              <span id="studio-import-badge" class="synergy-pill" style="display:none; background:#d1fae5; color:#065f46">✅ 已导入工坊穿搭</span>
-            </div>
-            <span id="synergy-badge" class="synergy-pill">🔥 经典街头 完全体!</span>
-          </div>
-
-          <div class="prep-grid">
-            <!-- 左：主/副形态 + 6 槽位混搭 -->
-            <div class="panel-soft">
-              <div>
-                <div class="sec-label" style="margin-bottom:6px">主形态（开局出战）</div>
-                <div class="form-row" id="main-form-row"></div>
-              </div>
-              <div>
-                <div class="sec-label" style="margin-bottom:6px">副形态（能量 ≥ 50% 按 U/Space 瞬切 Burst）</div>
-                <div class="form-row" id="sub-form-row"></div>
-              </div>
-              <div>
-                <div class="sec-label" style="margin-bottom:6px">6 槽位战前微调（单件直接影响实战属性）</div>
-                <div class="gear-grid" id="gear-grid"></div>
-              </div>
-            </div>
-
-            <!-- 右：AI 难度 + 实时属性汇总 + 开战 -->
-            <div class="panel-soft" style="justify-content:space-between">
-              <div style="display:flex; flex-direction:column; gap:10px">
-                <div>
-                  <div class="sec-label" style="margin-bottom:6px">对手模式</div>
-                  <div class="form-row" id="ai-mode-row">
-                    <button type="button" data-ai="dummy" class="form-choice"><span>🎯</span><span>沙包木桩</span><span class="sub">练连招</span></button>
-                    <button type="button" data-ai="easy" class="form-choice selected"><span>🐤</span><span>简单 AI</span><span class="sub">休闲</span></button>
-                    <button type="button" data-ai="hard" class="form-choice"><span>🔥</span><span>挑战 AI</span><span class="sub">会变装</span></button>
-                  </div>
-                </div>
-
-                <!-- 联机 1v1 房间面板（阿里云国内直连 WebSocket） -->
-                <div style="background:#ffffff; border-radius:12px; padding:9px 10px; display:flex; flex-direction:column; gap:7px; border:2px solid #e7dec8">
-                  <div style="display:flex; align-items:center; justify-content:space-between; gap:6px">
-                    <span class="sec-label">🌐 联机 1v1（好友房号对战）</span>
-                    <span id="net-status" style="font-size:10px; font-weight:900; color:#685f51">未连接</span>
-                  </div>
-                  <div id="net-lobby-controls" style="display:flex; gap:6px; align-items:center; flex-wrap:wrap">
-                    <button id="btn-net-create" type="button" class="btn accent" style="padding:6px 10px; font-size:11px">👥 建房</button>
-                    <input id="net-room-input" type="text" inputmode="numeric" maxlength="4" placeholder="4位房号" style="width:74px; padding:6px 8px; border:2px solid #dfd3b8; border-radius:9px; font-size:12px; font-weight:900; text-align:center; outline:none" />
-                    <button id="btn-net-join" type="button" class="btn active" style="padding:6px 10px; font-size:11px">🔑 进房</button>
-                  </div>
-                  <div id="net-room-panel" style="display:none; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; background:#f0fdf4; border-radius:9px; padding:6px 8px">
-                    <div style="font-size:11px; font-weight:900; color:#065f46">
-                      房号 <span id="net-room-code" style="font-family:'Fredoka',sans-serif; font-size:14px">----</span>
-                      <span id="net-role-label" style="margin-left:4px; opacity:0.8"></span>
-                    </div>
-                    <div style="display:flex; gap:5px">
-                      <button id="btn-net-copy" type="button" class="btn mint" style="padding:4px 8px; font-size:10px">复制链接</button>
-                      <button id="btn-net-leave" type="button" class="btn" style="padding:4px 8px; font-size:10px">退出</button>
-                    </div>
-                  </div>
-                  <div id="net-https-hint" style="display:none; font-size:10px; font-weight:700; color:#92400e; background:#fef3c7; border-radius:8px; padding:5px 7px">
-                    当前为 HTTPS 页面，点击 <a href="http://116.62.37.161:8080/chick/super_chick_fight.html" style="color:#b45309; font-weight:900">打开国内极速联机版</a> 即可低延迟对战！
-                  </div>
-                </div>
-
-                <div>
-                  <div class="sec-label" style="margin-bottom:6px">当前主形态战力</div>
-                  <div class="stat-kv" id="stat-kv"></div>
-                </div>
-
-                <div style="background:#ffffff; border-radius:12px; padding:9px 11px; font-size:11px; line-height:1.65; color:var(--ink-2); font-weight:700">
-                  <div><strong style="color:var(--ink-1)">J</strong> 普攻 · <strong style="color:var(--ink-1)">K</strong> 特技 · <strong style="color:var(--ink-1)">L</strong> 必杀（耗60%）</div>
-                  <div><strong style="color:var(--ink-1)">U / Space</strong> 爆气变装（断连 + 清空 K 冷却）</div>
-                  <div><strong style="color:var(--ink-1)">破防彩蛋</strong> 护甲被打空会掉假发露光头，踩到即可捡回</div>
-                </div>
-              </div>
-
-              <button id="btn-start" class="start-btn" type="button">START FIGHT!</button>
-            </div>
-          </div>
-        </div>
-      </div>
 
       <!-- 回合/结算弹窗 -->
       <div id="result-overlay" class="overlay hidden">
@@ -1187,15 +1101,15 @@
           <div id="result-sub" style="font-size:13px; font-weight:700; color:var(--ink-2)"></div>
           <div style="display:flex; gap:10px; justify-content:center; margin-top:4px">
             <button id="btn-rematch" class="btn primary" type="button" style="padding:10px 18px; font-size:14px">↺ 再战一局</button>
-            <button id="btn-result-prep" class="btn" type="button" style="padding:10px 18px; font-size:14px">🎒 换装整备</button>
+            <a href="super_chick.html" class="btn" style="padding:10px 18px; font-size:14px">🎨 去换装</a>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 王者荣耀风格手机触控层：左侧方向滚轮 + 右侧 4 攻击键 + 1 大招按钮 -->
+    <!-- 王者荣耀风格手机触控层：左侧方向滚轮（上推跳跃）+ 右侧 4 攻击键 + 1 大招按钮 -->
     <div id="moba-controls" class="moba-controls" aria-label="手机虚拟摇杆与技能盘">
-      <!-- 左侧方向滚轮 -->
+      <!-- 左侧方向滚轮：上推即跳 -->
       <div class="joy-zone" id="joy-zone">
         <div class="joy-base">
           <span class="joy-arrow u">▲</span>
@@ -1204,7 +1118,6 @@
           <span class="joy-arrow r">▶</span>
           <div class="joy-knob" id="joy-knob"></div>
         </div>
-        <button class="joy-jump-mini" data-tap="jump" type="button">跳</button>
       </div>
 
       <!-- 右侧弧形：普攻 + 特技 + 格挡 + 变装 + 大招 -->
@@ -1415,8 +1328,6 @@
       ],
     };
 
-    const SLOT_CN = { headwear: '头饰', hair: '发型', top: '衣服', necklace: '项链', bottom: '裤子', shoes: '鞋子' };
-
     function computeBuildStats(formId, equip) {
       let hp = 180;
       let guard = 70;
@@ -1463,12 +1374,12 @@
     }
 
     // =========================================================================
-    // 3. 全局配置 & 战前整备 UI
+    // 3. 全局配置（装扮直接来自换装工坊，格斗页不再提供选装）
     // =========================================================================
     const prep = {
       mainForm: 'street',
       subForm: 'space',
-      aiMode: 'easy', // dummy | easy | hard
+      aiMode: 'easy', // 单机默认对手：简单 AI
       equip: { ...FORMS.street.preset },
       showHitbox: false,
     };
@@ -1481,87 +1392,10 @@
     const ARENA_L = 56;
     const ARENA_R = 944;
 
-    function renderPrepUI() {
-      const makeFormRow = (containerId, activeId, onPick) => {
-        const el = document.getElementById(containerId);
-        el.innerHTML = Object.values(FORMS).map((f) => `
-          <button type="button" data-f="${f.id}" class="form-choice ${activeId === f.id ? 'selected' : ''}">
-            <span style="font-size:18px">${f.icon}</span>
-            <span>${f.name}</span>
-            <span class="sub">${f.sub}</span>
-          </button>
-        `).join('');
-        el.querySelectorAll('button').forEach((b) => {
-          b.onclick = () => onPick(b.dataset.f);
-        });
-      };
-
-      makeFormRow('main-form-row', prep.mainForm, (fid) => {
-        prep.mainForm = fid;
-        prep.equip = { ...FORMS[fid].preset };
-        if (prep.subForm === fid) {
-          prep.subForm = fid === 'street' ? 'space' : 'street';
-        }
-        renderPrepUI();
-      });
-
-      makeFormRow('sub-form-row', prep.subForm, (fid) => {
-        prep.subForm = fid;
-        renderPrepUI();
-      });
-
-      const gg = document.getElementById('gear-grid');
-      gg.innerHTML = Object.keys(GEAR).map((slot) => `
-        <div class="gear-slot">
-          <span class="sec-label">${SLOT_CN[slot]}</span>
-          <select data-slot="${slot}">
-            ${GEAR[slot].map((g) => `<option value="${g.id}" ${prep.equip[slot] === g.id ? 'selected' : ''}>${g.label}</option>`).join('')}
-          </select>
-        </div>
-      `).join('');
-      gg.querySelectorAll('select').forEach((sel) => {
-        sel.onchange = () => {
-          prep.equip[sel.dataset.slot] = sel.value;
-          renderPrepStats();
-        };
-      });
-
-      document.querySelectorAll('#ai-mode-row button').forEach((b) => {
-        b.classList.toggle('selected', b.dataset.ai === prep.aiMode);
-        b.onclick = () => {
-          prep.aiMode = b.dataset.ai;
-          renderPrepUI();
-        };
-      });
-
-      renderPrepStats();
-    }
-
-    function renderPrepStats() {
-      const s = computeBuildStats(prep.mainForm, prep.equip);
-      document.getElementById('stat-kv').innerHTML = `
-        <div class="kv-box"><span>HP</span><strong>${s.maxHp}</strong></div>
-        <div class="kv-box"><span>护甲</span><strong>${s.maxGuard}</strong></div>
-        <div class="kv-box"><span>移速</span><strong>${s.spd}</strong></div>
-        <div class="kv-box"><span>攻击</span><strong>${Math.round(s.atk * 100)}%</strong></div>
-        <div class="kv-box"><span>暴击</span><strong>${Math.round(s.crit * 100)}%</strong></div>
-        <div class="kv-box"><span>集气</span><strong>${Math.round(s.charge * 100)}%</strong></div>
-      `;
-      const badge = document.getElementById('synergy-badge');
-      const fm = FORMS[prep.mainForm];
-      if (s.fullSet) {
-        badge.className = 'synergy-pill';
-        badge.textContent = `${fm.icon} ${fm.name} 完全体 (${s.setPieces}件)`;
-      } else {
-        badge.className = 'synergy-pill off';
-        badge.textContent = `混搭 (${s.setPieces}/3 激活完全体)`;
-      }
-    }
-
     // =========================================================================
     // 4. 战斗核心数据结构
     // =========================================================================
-    let gamePhase = 'prep'; // prep | intro | fight | ko | matchEnd
+    let gamePhase = 'intro'; // intro | fight | ko | matchEnd
     let phaseTimer = 0;
     let roundNum = 1;
     let roundTime = 99;
@@ -1645,7 +1479,6 @@
       roundNum = 1;
       p1Wins = 0;
       p2Wins = 0;
-      document.getElementById('prep-overlay').classList.add('hidden');
       document.getElementById('result-overlay').classList.add('hidden');
       startRound();
     }
@@ -1766,7 +1599,7 @@
       if (KEY_MAP[e.code]) keys[KEY_MAP[e.code]] = false;
     });
 
-    document.querySelectorAll('.vkey, .mbtn, .joy-jump-mini').forEach((btn) => {
+    document.querySelectorAll('.vkey, .mbtn').forEach((btn) => {
       btn.addEventListener('contextmenu', (e) => e.preventDefault());
     });
 
@@ -1817,7 +1650,6 @@
       }
 
       zone.addEventListener('pointerdown', (e) => {
-        if (e.target.closest('.joy-jump-mini')) return;
         e.preventDefault();
         if (activeId !== null) return;
         activeId = e.pointerId;
@@ -2456,7 +2288,7 @@
         s.r += (s.maxR - s.r) * Math.min(1, dt * 13);
       }
 
-      if (gamePhase === 'prep' || gamePhase === 'matchEnd') return;
+      if (gamePhase === 'matchEnd') return;
 
       if (gamePhase === 'intro') {
         phaseTimer -= dt;
@@ -2479,7 +2311,7 @@
             document.getElementById('result-title').textContent = won ? 'VICTORY!' : 'DEFEAT';
             document.getElementById('result-sub').textContent = won
               ? `最终比分 ${p1Wins} : ${p2Wins} · 恭喜击败对手！`
-              : `最终比分 ${p1Wins} : ${p2Wins} · 调整配装再来一局`;
+              : `最终比分 ${p1Wins} : ${p2Wins} · 回工坊换装再来一局`;
             document.getElementById('result-overlay').classList.remove('hidden');
           } else {
             roundNum++;
@@ -3226,13 +3058,14 @@
     // =========================================================================
     const net = {
       ws: null,
-      active: false, // 正在房间内联机
+      active: false, // 正在与远程对手联机对战中
       role: null,    // 'p1' | 'p2'
       code: null,
       peerPresent: false,
       myReady: false,
       peerReady: false,
       peerLoadout: null,
+      lastLoadouts: null, // 最近一局联机双方的穿搭，供"再战一局"复用
       remoteInput: { left: false, right: false, guard: false },
       remoteActions: [],
       lastSentInput: '',
@@ -3269,30 +3102,20 @@
 
     function refreshNetUI() {
       const inRoom = !!net.code;
+      document.getElementById('net-bar').classList.toggle('in-room', inRoom);
       document.getElementById('net-lobby-controls').style.display = inRoom ? 'none' : 'flex';
       document.getElementById('net-room-panel').style.display = inRoom ? 'flex' : 'none';
       const pingEl = document.getElementById('ping-badge');
       if (pingEl) pingEl.style.display = inRoom ? 'inline-flex' : 'none';
 
-      const startBtn = document.getElementById('btn-start');
       if (inRoom) {
         document.getElementById('net-room-code').textContent = net.code;
-        document.getElementById('net-role-label').textContent = net.role === 'p1' ? '(你是P1房主)' : '(你是P2客机)';
-        if (!net.peerPresent) {
-          setNetStatus('等待好友进房...', '#b45309');
-          startBtn.textContent = '等待好友进房...';
-        } else if (net.myReady && !net.peerReady) {
-          setNetStatus('已准备，等对手准备', '#0369a1');
-          startBtn.textContent = '取消准备';
-        } else if (!net.myReady && net.peerReady) {
-          setNetStatus('✅ 对手已准备!', '#065f46');
-          startBtn.textContent = 'READY! 立即开战';
-        } else {
-          setNetStatus('✅ 好友已进房', '#065f46');
-          startBtn.textContent = 'READY! 准备开战';
-        }
+        document.getElementById('net-role-label').textContent = net.role === 'p1' ? '· 你是P1房主' : '· 你是P2挑战者';
+        if (net.active) setNetStatus('⚔️ 联机对战中', '#065f46');
+        else if (!net.peerPresent) setNetStatus('等待好友进房…', '#b45309');
+        else setNetStatus('好友已进房，开战中…', '#0369a1');
       } else {
-        startBtn.textContent = 'START FIGHT!';
+        setNetStatus('单机对战', '#685f51');
       }
     }
 
@@ -3300,6 +3123,15 @@
       if (net.ws && net.ws.readyState === WebSocket.OPEN) {
         net.ws.send(JSON.stringify(obj));
       }
+    }
+
+    // 好友一进房就自动就绪：建房 → 好友进房 → 直接开打，无需再点准备
+    function netAutoReady() {
+      if (!net.code || !net.peerPresent || net.active || net.myReady) return;
+      net.myReady = true;
+      netSend({ type: 'loadout', loadout: getMyLoadout() });
+      netSend({ type: 'ready', ready: true });
+      setNetStatus('✅ 已就绪，开战！', '#065f46');
     }
 
     function connectWs(onOpen) {
@@ -3330,20 +3162,23 @@
         handleNetMessage(msg);
       };
       ws.onclose = () => {
+        if (net.ws !== ws) return; // 主动退出或已被新连接替换
         if (net.pingTimer) { clearInterval(net.pingTimer); net.pingTimer = null; }
-        const wasActive = net.active;
+        const wasOnline = net.active;
+        const hadRoom = !!net.code;
+        net.ws = null;
         net.active = false;
         net.code = null;
         net.role = null;
         net.peerPresent = false;
         net.myReady = false;
         net.peerReady = false;
-        net.ws = null;
-        setNetStatus('已断开', '#991b1b');
         refreshNetUI();
-        if (wasActive && gamePhase !== 'prep') {
+        if (wasOnline) {
           spawnPop(W / 2, H / 2 - 40, '连接已断开', '#ff3545', 26);
+          startMatch();
         }
+        if (hadRoom) setNetStatus('已断开 · 单机对战', '#991b1b');
       };
       ws.onerror = () => {
         setNetStatus('连接失败', '#991b1b');
@@ -3405,20 +3240,26 @@
       roundNum = 1;
       p1Wins = 0;
       p2Wins = 0;
-      document.getElementById('prep-overlay').classList.add('hidden');
       document.getElementById('result-overlay').classList.add('hidden');
 
       const l1 = p1Load || getMyLoadout();
       const l2 = p2Load || net.peerLoadout || getMyLoadout();
+      net.lastLoadouts = { p1: l1, p2: l2 };
       p1 = createFighter(true, l1.mainForm, l1.equip, l1.subForm);
       p2 = createFighter(false, l2.mainForm, l2.equip, l2.subForm);
       projectiles = []; hazards = []; pickups = [];
       particles = []; popTexts = []; shockwaves = [];
+      queuedActions.length = 0;
+      net.remoteActions.length = 0;
+      net.remoteInput = { left: false, right: false, guard: false };
+      net.lastSentInput = '';
+      net.syncAccum = 0;
       roundTime = 99; hitstop = 0; shakeMag = 0;
       gamePhase = 'intro'; phaseTimer = 1.0;
       showBanner(`ROUND ${roundNum}`, '#ffd83d', 0.9);
       SFX.gong();
       syncHudLabels();
+      refreshNetUI();
     }
 
     function handleNetMessage(msg) {
@@ -3441,9 +3282,10 @@
         net.role = msg.role;
         net.peerPresent = !!msg.peerPresent;
         net.peerLoadout = msg.peerLoadout || null;
+        net.myReady = false;
         net.peerReady = !!msg.peerReady;
-        net.active = true;
         refreshNetUI();
+        netAutoReady();
         return;
       }
       if (msg.type === 'peer_joined') {
@@ -3452,16 +3294,23 @@
         net.peerReady = false;
         SFX.pickup();
         refreshNetUI();
+        netAutoReady();
         return;
       }
       if (msg.type === 'peer_left') {
+        const wasOnline = net.active;
+        if (net.role === 'p2') {
+          // 房主离开：客机自动退出房间回到单机
+          leaveRoom('房主已离开');
+          return;
+        }
         net.peerPresent = false;
         net.peerReady = false;
         net.myReady = false;
-        if (gamePhase !== 'prep') {
+        net.active = false;
+        if (wasOnline) {
           spawnPop(W / 2, H / 2 - 40, '对手已离开', '#ff3545', 28);
-          gamePhase = 'prep';
-          document.getElementById('prep-overlay').classList.remove('hidden');
+          startMatch();
         }
         refreshNetUI();
         return;
@@ -3487,10 +3336,8 @@
         return;
       }
       if (msg.type === 'rematch' && gamePhase === 'matchEnd') {
-        document.getElementById('result-overlay').classList.add('hidden');
-        document.getElementById('prep-overlay').classList.remove('hidden');
-        gamePhase = 'prep';
-        refreshNetUI();
+        const ls = net.lastLoadouts || {};
+        startOnlineMatch(ls.p1, ls.p2);
         return;
       }
       if (msg.type === 'state' && net.role === 'p2') {
@@ -3511,6 +3358,9 @@
           document.getElementById('result-title').textContent = won ? 'VICTORY!' : 'DEFEAT';
           document.getElementById('result-sub').textContent = `最终比分 ${p2Wins} : ${p1Wins}（联机对战）`;
           document.getElementById('result-overlay').classList.remove('hidden');
+        } else if (msg.gp !== 'matchEnd') {
+          // 再战一局后主机已重开，收起可能残留的结算弹窗
+          document.getElementById('result-overlay').classList.add('hidden');
         }
         gamePhase = msg.gp;
         syncHudLabels();
@@ -3530,7 +3380,7 @@
             actions: queuedActions.splice(0, queuedActions.length),
           });
         }
-      } else if (net.role === 'p1' && gamePhase !== 'prep') {
+      } else if (net.role === 'p1') {
         net.syncAccum += dt;
         if (net.syncAccum >= 0.04) { // 25Hz 快照广播
           net.syncAccum = 0;
@@ -3554,10 +3404,29 @@
       if (code.length < 4) { setNetStatus('请输入 4 位房号', '#b45309'); return; }
       connectWs(() => netSend({ type: 'join', code, loadout: getMyLoadout() }));
     };
-    document.getElementById('btn-net-leave').onclick = () => {
-      if (net.ws) { try { net.ws.close(); } catch (_) {} }
-      net.active = false; net.code = null; net.role = null; net.peerPresent = false;
+    // 退出房间：如在联机对战中则自动切回单机 AI 对战
+    function leaveRoom(popText = '已退出联机') {
+      const wasOnline = net.active;
+      const ws = net.ws;
+      net.ws = null;
+      net.active = false;
+      net.code = null;
+      net.role = null;
+      net.peerPresent = false;
+      net.myReady = false;
+      net.peerReady = false;
+      net.lastLoadouts = null;
+      if (net.pingTimer) { clearInterval(net.pingTimer); net.pingTimer = null; }
+      if (ws) { try { ws.close(); } catch (_) {} }
       refreshNetUI();
+      if (wasOnline) {
+        spawnPop(W / 2, H / 2 - 40, popText, '#ff3545', 26);
+        startMatch();
+      }
+    }
+
+    document.getElementById('btn-net-leave').onclick = () => {
+      leaveRoom();
     };
     document.getElementById('btn-net-copy').onclick = async () => {
       const link = `${window.location.origin}${window.location.pathname}?room=${net.code}`;
@@ -3569,40 +3438,14 @@
       }
     };
 
-    // 顶部按钮事件（兼顾联机 Ready）
-    document.getElementById('btn-start').onclick = () => {
-      if (net.code) {
-        if (!net.peerPresent) return;
-        net.myReady = !net.myReady;
-        netSend({ type: 'loadout', loadout: getMyLoadout() });
-        netSend({ type: 'ready', ready: net.myReady });
-        refreshNetUI();
-        return;
-      }
-      startMatch();
-    };
     document.getElementById('btn-rematch').onclick = () => {
-      if (net.code) {
+      if (net.code && net.active) {
         netSend({ type: 'rematch' });
-        document.getElementById('result-overlay').classList.add('hidden');
-        document.getElementById('prep-overlay').classList.remove('hidden');
-        gamePhase = 'prep';
-        refreshNetUI();
+        const ls = net.lastLoadouts || {};
+        startOnlineMatch(ls.p1, ls.p2);
         return;
       }
       startMatch();
-    };
-    document.getElementById('btn-result-prep').onclick = () => {
-      document.getElementById('result-overlay').classList.add('hidden');
-      document.getElementById('prep-overlay').classList.remove('hidden');
-      gamePhase = 'prep';
-      refreshNetUI();
-    };
-    document.getElementById('btn-prep').onclick = () => {
-      document.getElementById('result-overlay').classList.add('hidden');
-      document.getElementById('prep-overlay').classList.remove('hidden');
-      gamePhase = 'prep';
-      refreshNetUI();
     };
     document.getElementById('btn-hitbox').onclick = (e) => {
       prep.showHitbox = !prep.showHitbox;
@@ -3654,8 +3497,11 @@
     }
     const autoRoom = new URLSearchParams(window.location.search).get('room');
     if (autoRoom) {
-      document.getElementById('net-room-input').value = autoRoom.replace(/\D/g, '').slice(0, 4);
-      setTimeout(() => connectWs(() => netSend({ type: 'join', code: autoRoom, loadout: getMyLoadout() })), 250);
+      const code = autoRoom.replace(/\D/g, '').slice(0, 4);
+      document.getElementById('net-room-input').value = code;
+      if (code.length === 4) {
+        setTimeout(() => connectWs(() => netSend({ type: 'join', code, loadout: getMyLoadout() })), 250);
+      }
     }
 
     // 自动读取换装工坊穿搭（URL 参数优先，兜底 localStorage）
@@ -3673,7 +3519,6 @@
     function loadStudioOutfit() {
       const qs = new URLSearchParams(window.location.search);
       let loaded = null;
-      let fromStudio = qs.get('from') === 'studio';
 
       const fromUrl = {};
       let urlHits = 0;
@@ -3697,14 +3542,11 @@
           if (raw) {
             const parsed = JSON.parse(raw);
             loaded = { ...prep.equip };
-            let hits = 0;
             Object.keys(GEAR).forEach((slot) => {
               if (parsed[slot] && GEAR[slot].some((g) => g.id === parsed[slot])) {
                 loaded[slot] = parsed[slot];
-                hits++;
               }
             });
-            if (hits > 0) fromStudio = true;
           }
         } catch (_) {}
       }
@@ -3713,16 +3555,13 @@
         prep.equip = loaded;
         prep.mainForm = detectFormFromEquip(loaded);
         prep.subForm = prep.mainForm === 'space' ? 'street' : (prep.mainForm === 'wizard' ? 'street' : 'space');
-        const badge = document.getElementById('studio-import-badge');
-        if (badge && fromStudio) badge.style.display = 'inline-flex';
       }
     }
 
+    // 启动：读取工坊穿搭 → 直接开打（格斗页不再有战前整备弹窗）
     loadStudioOutfit();
-    renderPrepUI();
-    p1 = createFighter(true, prep.mainForm, prep.equip, prep.subForm);
-    p2 = createFighter(false, 'space', FORMS.space.preset, 'street');
-    syncHudLabels();
+    refreshNetUI();
+    startMatch();
     requestAnimationFrame(loop);
   </script>
 </body>

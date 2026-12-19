@@ -1042,6 +1042,7 @@
         <button id="btn-prep" class="btn primary" type="button">🎒 整备</button>
         <button id="btn-hitbox" class="btn" type="button">Box</button>
         <button id="btn-sound" class="btn" type="button">🔊</button>
+        <span id="ping-badge" style="display:none; padding:4px 8px; border-radius:9px; font-size:10px; font-weight:900; background:#d1fae5; color:#065f46; font-variant-numeric:tabular-nums">24ms</span>
         <button id="btn-rotate-toggle" class="btn" type="button" title="横竖屏切换">⇄</button>
       </div>
     </header>
@@ -1131,6 +1132,32 @@
                     <button type="button" data-ai="dummy" class="form-choice"><span>🎯</span><span>沙包木桩</span><span class="sub">练连招</span></button>
                     <button type="button" data-ai="easy" class="form-choice selected"><span>🐤</span><span>简单 AI</span><span class="sub">休闲</span></button>
                     <button type="button" data-ai="hard" class="form-choice"><span>🔥</span><span>挑战 AI</span><span class="sub">会变装</span></button>
+                  </div>
+                </div>
+
+                <!-- 联机 1v1 房间面板（阿里云国内直连 WebSocket） -->
+                <div style="background:#ffffff; border-radius:12px; padding:9px 10px; display:flex; flex-direction:column; gap:7px; border:2px solid #e7dec8">
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:6px">
+                    <span class="sec-label">🌐 联机 1v1（好友房号对战）</span>
+                    <span id="net-status" style="font-size:10px; font-weight:900; color:#685f51">未连接</span>
+                  </div>
+                  <div id="net-lobby-controls" style="display:flex; gap:6px; align-items:center; flex-wrap:wrap">
+                    <button id="btn-net-create" type="button" class="btn accent" style="padding:6px 10px; font-size:11px">👥 建房</button>
+                    <input id="net-room-input" type="text" inputmode="numeric" maxlength="4" placeholder="4位房号" style="width:74px; padding:6px 8px; border:2px solid #dfd3b8; border-radius:9px; font-size:12px; font-weight:900; text-align:center; outline:none" />
+                    <button id="btn-net-join" type="button" class="btn active" style="padding:6px 10px; font-size:11px">🔑 进房</button>
+                  </div>
+                  <div id="net-room-panel" style="display:none; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; background:#f0fdf4; border-radius:9px; padding:6px 8px">
+                    <div style="font-size:11px; font-weight:900; color:#065f46">
+                      房号 <span id="net-room-code" style="font-family:'Fredoka',sans-serif; font-size:14px">----</span>
+                      <span id="net-role-label" style="margin-left:4px; opacity:0.8"></span>
+                    </div>
+                    <div style="display:flex; gap:5px">
+                      <button id="btn-net-copy" type="button" class="btn mint" style="padding:4px 8px; font-size:10px">复制链接</button>
+                      <button id="btn-net-leave" type="button" class="btn" style="padding:4px 8px; font-size:10px">退出</button>
+                    </div>
+                  </div>
+                  <div id="net-https-hint" style="display:none; font-size:10px; font-weight:700; color:#92400e; background:#fef3c7; border-radius:8px; padding:5px 7px">
+                    当前为 HTTPS 页面，点击 <a href="http://116.62.37.161:8080/chick/super_chick_fight.html" style="color:#b45309; font-weight:900">打开国内极速联机版</a> 即可低延迟对战！
                   </div>
                 </div>
 
@@ -2251,13 +2278,38 @@
       f.squashX += (1 - f.squashX) * Math.min(1, dt * 13);
       f.squashY += (1 - f.squashY) * Math.min(1, dt * 13);
 
-      // 玩家输入驱动
+      // 玩家输入驱动（支持单机 P1 + 联机房主控制 P1 / 客机远程控制 P2）
       if (f.isP1 && gamePhase === 'fight') {
-        while (queuedActions.length > 0) {
-          triggerAction(f, opp, queuedActions.shift());
+        if (!net.active || net.role === 'p1') {
+          while (queuedActions.length > 0) {
+            triggerAction(f, opp, queuedActions.shift());
+          }
+          const move = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+          f.guardHold = keys.guard && f.grounded && ['idle', 'run', 'guard'].includes(f.state);
+          if (f.guardHold) {
+            f.vx *= 0.72;
+            f.state = 'guard';
+            f.facing = opp.x >= f.x ? 1 : -1;
+          } else if (['idle', 'run', 'jump'].includes(f.state)) {
+            const spdMul = f.wigLost ? 0.88 : 1.0;
+            if (move !== 0) {
+              f.vx = move * f.stats.spd * spdMul;
+              f.facing = move;
+              if (f.grounded) f.state = 'run';
+            } else {
+              f.vx *= f.grounded ? 0.72 : 0.94;
+              if (Math.abs(f.vx) < 8) f.vx = 0;
+              if (f.grounded) f.state = 'idle';
+            }
+          }
         }
-        const move = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
-        f.guardHold = keys.guard && f.grounded && ['idle', 'run', 'guard'].includes(f.state);
+      } else if (!f.isP1 && net.active && net.role === 'p1' && gamePhase === 'fight') {
+        while (net.remoteActions.length > 0) {
+          triggerAction(f, opp, net.remoteActions.shift());
+        }
+        const ri = net.remoteInput;
+        const move = (ri.right ? 1 : 0) - (ri.left ? 1 : 0);
+        f.guardHold = !!ri.guard && f.grounded && ['idle', 'run', 'guard'].includes(f.state);
         if (f.guardHold) {
           f.vx *= 0.72;
           f.state = 'guard';
@@ -2274,7 +2326,7 @@
             if (f.grounded) f.state = 'idle';
           }
         }
-      } else if (!f.isP1) {
+      } else if (!f.isP1 && !net.active) {
         updateAI(f, opp, dt);
         if (['idle', 'run', 'guard'].includes(f.state)) {
           if (f.guardHold) f.state = 'guard';
@@ -3104,12 +3156,16 @@
       const f2 = FORMS[p2.form];
       document.getElementById('p1-form-pill').textContent = `${f1.icon} ${f1.name}`;
       document.getElementById('p2-form-pill').textContent = `${f2.icon} ${f2.name}`;
-      document.getElementById('p2-name-badge').textContent = prep.aiMode === 'dummy' ? '木桩' : prep.aiMode === 'hard' ? '挑战AI' : 'AI';
-      document.getElementById('lbl-j').textContent = f1.labels.j;
-      document.getElementById('lbl-k').textContent = f1.labels.k;
-      document.getElementById('lbl-l').textContent = f1.labels.l;
-      document.getElementById('mlbl-atk').textContent = f1.labels.j.slice(0, 2);
-      document.getElementById('mlbl-skill').textContent = f1.labels.k.slice(0, 2);
+      document.getElementById('p2-name-badge').textContent = net.active
+        ? 'P2'
+        : (prep.aiMode === 'dummy' ? '木桩' : prep.aiMode === 'hard' ? '挑战AI' : 'AI');
+      const localF = (net.active && net.role === 'p2') ? p2 : p1;
+      const localForm = FORMS[localF.form];
+      document.getElementById('lbl-j').textContent = localForm.labels.j;
+      document.getElementById('lbl-k').textContent = localForm.labels.k;
+      document.getElementById('lbl-l').textContent = localForm.labels.l;
+      document.getElementById('mlbl-atk').textContent = localForm.labels.j.slice(0, 2);
+      document.getElementById('mlbl-skill').textContent = localForm.labels.k.slice(0, 2);
       document.getElementById('mlbl-ult').textContent = '大招';
       document.getElementById('hud-round').textContent = `ROUND ${roundNum}`;
       document.querySelectorAll('#p1-pips .pip').forEach((el, i) => el.classList.toggle('won', i < p1Wins));
@@ -3134,16 +3190,17 @@
 
       document.getElementById('hud-timer').textContent = prep.aiMode === 'dummy' ? '∞' : String(Math.ceil(roundTime)).padStart(2, '0');
 
-      const maxCdK = FORMS[p1.form].skillCd * p1.stats.cdMul;
-      document.getElementById('cd-k').style.transform = `scaleY(${Math.min(1, p1.skillCd / maxCdK).toFixed(3)})`;
-      document.getElementById('cd-l').style.transform = `scaleY(${p1.energy >= 60 ? 0 : (1 - p1.energy / 60).toFixed(3)})`;
-      document.getElementById('btn-vkey-trans').classList.toggle('ready', p1.energy >= 50);
+      const localF = (net.active && net.role === 'p2') ? p2 : p1;
+      const maxCdK = FORMS[localF.form].skillCd * localF.stats.cdMul;
+      document.getElementById('cd-k').style.transform = `scaleY(${Math.min(1, localF.skillCd / maxCdK).toFixed(3)})`;
+      document.getElementById('cd-l').style.transform = `scaleY(${localF.energy >= 60 ? 0 : (1 - localF.energy / 60).toFixed(3)})`;
+      document.getElementById('btn-vkey-trans').classList.toggle('ready', localF.energy >= 50);
 
       // 同步 MOBA 技能盘冷却与能量态
       const mCdSkill = document.getElementById('mcd-skill');
       if (mCdSkill) {
-        if (p1.skillCd > 0.05) {
-          mCdSkill.textContent = p1.skillCd.toFixed(1);
+        if (localF.skillCd > 0.05) {
+          mCdSkill.textContent = localF.skillCd.toFixed(1);
           mCdSkill.classList.add('show');
         } else {
           mCdSkill.classList.remove('show');
@@ -3152,30 +3209,400 @@
       const mCdUlt = document.getElementById('mcd-ult');
       const mBtnUlt = document.getElementById('moba-ult');
       if (mCdUlt && mBtnUlt) {
-        const readyUlt = p1.energy >= 60;
+        const readyUlt = localF.energy >= 60;
         mBtnUlt.classList.toggle('ready', readyUlt);
         if (!readyUlt) {
-          mCdUlt.textContent = `${Math.floor(p1.energy)}%`;
+          mCdUlt.textContent = `${Math.floor(localF.energy)}%`;
           mCdUlt.classList.add('show');
         } else {
           mCdUlt.classList.remove('show');
         }
       }
-      document.getElementById('moba-trans')?.classList.toggle('ready', p1.energy >= 50);
+      document.getElementById('moba-trans')?.classList.toggle('ready', localF.energy >= 50);
     }
 
-    // 顶部按钮事件
-    document.getElementById('btn-start').onclick = startMatch;
-    document.getElementById('btn-rematch').onclick = startMatch;
+    // =========================================================================
+    // 10. 阿里云 WebSocket 1v1 联机引擎（房主权威状态同步）
+    // =========================================================================
+    const net = {
+      ws: null,
+      active: false, // 正在房间内联机
+      role: null,    // 'p1' | 'p2'
+      code: null,
+      peerPresent: false,
+      myReady: false,
+      peerReady: false,
+      peerLoadout: null,
+      remoteInput: { left: false, right: false, guard: false },
+      remoteActions: [],
+      lastSentInput: '',
+      syncAccum: 0,
+      pingTimer: null,
+      pingMs: 0,
+    };
+
+    function getWsUrl() {
+      const qs = new URLSearchParams(window.location.search);
+      const custom = qs.get('ws');
+      if (custom) return custom;
+      if (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') {
+        return 'ws://127.0.0.1:8780';
+      }
+      if (window.location.protocol === 'https:') {
+        return null; // HTTPS 页面无法直连无证书 ws://
+      }
+      return `ws://${window.location.host}/chick-ws`;
+    }
+
+    function getMyLoadout() {
+      return {
+        mainForm: prep.mainForm,
+        subForm: prep.subForm,
+        equip: { ...prep.equip },
+      };
+    }
+
+    function setNetStatus(text, color = '#685f51') {
+      const el = document.getElementById('net-status');
+      if (el) { el.textContent = text; el.style.color = color; }
+    }
+
+    function refreshNetUI() {
+      const inRoom = !!net.code;
+      document.getElementById('net-lobby-controls').style.display = inRoom ? 'none' : 'flex';
+      document.getElementById('net-room-panel').style.display = inRoom ? 'flex' : 'none';
+      const pingEl = document.getElementById('ping-badge');
+      if (pingEl) pingEl.style.display = inRoom ? 'inline-flex' : 'none';
+
+      const startBtn = document.getElementById('btn-start');
+      if (inRoom) {
+        document.getElementById('net-room-code').textContent = net.code;
+        document.getElementById('net-role-label').textContent = net.role === 'p1' ? '(你是P1房主)' : '(你是P2客机)';
+        if (!net.peerPresent) {
+          setNetStatus('等待好友进房...', '#b45309');
+          startBtn.textContent = '等待好友进房...';
+        } else if (net.myReady && !net.peerReady) {
+          setNetStatus('已准备，等对手准备', '#0369a1');
+          startBtn.textContent = '取消准备';
+        } else if (!net.myReady && net.peerReady) {
+          setNetStatus('✅ 对手已准备!', '#065f46');
+          startBtn.textContent = 'READY! 立即开战';
+        } else {
+          setNetStatus('✅ 好友已进房', '#065f46');
+          startBtn.textContent = 'READY! 准备开战';
+        }
+      } else {
+        startBtn.textContent = 'START FIGHT!';
+      }
+    }
+
+    function netSend(obj) {
+      if (net.ws && net.ws.readyState === WebSocket.OPEN) {
+        net.ws.send(JSON.stringify(obj));
+      }
+    }
+
+    function connectWs(onOpen) {
+      const url = getWsUrl();
+      if (!url) {
+        document.getElementById('net-https-hint').style.display = 'block';
+        setNetStatus('需切换极速联机版', '#b45309');
+        return;
+      }
+      if (net.ws && net.ws.readyState === WebSocket.OPEN) {
+        onOpen();
+        return;
+      }
+      setNetStatus('连接中...', '#0369a1');
+      const ws = new WebSocket(url);
+      net.ws = ws;
+      ws.onopen = () => {
+        if (net.pingTimer) clearInterval(net.pingTimer);
+        net.pingTimer = setInterval(() => {
+          netSend({ type: 'ping', t: Date.now() });
+        }, 4000);
+        netSend({ type: 'ping', t: Date.now() });
+        onOpen();
+      };
+      ws.onmessage = (ev) => {
+        let msg;
+        try { msg = JSON.parse(ev.data); } catch (_) { return; }
+        handleNetMessage(msg);
+      };
+      ws.onclose = () => {
+        if (net.pingTimer) { clearInterval(net.pingTimer); net.pingTimer = null; }
+        const wasActive = net.active;
+        net.active = false;
+        net.code = null;
+        net.role = null;
+        net.peerPresent = false;
+        net.myReady = false;
+        net.peerReady = false;
+        net.ws = null;
+        setNetStatus('已断开', '#991b1b');
+        refreshNetUI();
+        if (wasActive && gamePhase !== 'prep') {
+          spawnPop(W / 2, H / 2 - 40, '连接已断开', '#ff3545', 26);
+        }
+      };
+      ws.onerror = () => {
+        setNetStatus('连接失败', '#991b1b');
+      };
+    }
+
+    function packFighter(f) {
+      return {
+        x: Math.round(f.x), y: Math.round(f.y),
+        vx: Math.round(f.vx), vy: Math.round(f.vy),
+        facing: f.facing, hp: f.hp, hpLag: Math.round(f.hpLag),
+        guard: Math.round(f.guard), energy: Math.round(f.energy),
+        form: f.form, subForm: f.subForm, equip: f.equip,
+        state: f.state, stateT: Number(f.stateT.toFixed(2)), stateDur: f.stateDur,
+        grounded: f.grounded, hitCount: f.hitCount, hitDisplayTimer: Number(f.hitDisplayTimer.toFixed(2)),
+        skillCd: Number(f.skillCd.toFixed(2)), flash: f.flash > 0 ? 0.06 : 0,
+        wigLost: f.wigLost, lostPart: f.lostPart,
+        spinAngle: Number(f.spinAngle.toFixed(2)),
+      };
+    }
+
+    function applyPackedFighter(target, src) {
+      target.x += (src.x - target.x) * 0.55;
+      target.y += (src.y - target.y) * 0.55;
+      target.vx = src.vx; target.vy = src.vy;
+      target.facing = src.facing;
+      if (src.hp < target.hp) {
+        SFX.hitLight();
+        shakeMag = Math.max(shakeMag, src.flash > 0 ? 5 : 0);
+      }
+      target.hp = src.hp; target.hpLag = src.hpLag;
+      target.guard = src.guard; target.energy = src.energy;
+      if (target.form !== src.form) {
+        target.form = src.form;
+        target.equip = src.equip;
+        syncHudLabels();
+      } else {
+        target.equip = src.equip;
+      }
+      target.subForm = src.subForm;
+      target.state = src.state; target.stateT = src.stateT; target.stateDur = src.stateDur;
+      target.grounded = src.grounded; target.hitCount = src.hitCount;
+      target.hitDisplayTimer = src.hitDisplayTimer;
+      target.skillCd = src.skillCd;
+      target.flash = src.flash;
+      if (src.wigLost && !target.wigLost) {
+        SFX.boing();
+        spawnPop(target.x, target.y - 145, '掉假发啦!', '#ff74c6', 24);
+      }
+      target.wigLost = src.wigLost;
+      target.lostPart = src.lostPart;
+      target.spinAngle = src.spinAngle;
+    }
+
+    function startOnlineMatch(p1Load, p2Load) {
+      net.active = true;
+      net.myReady = false;
+      net.peerReady = false;
+      roundNum = 1;
+      p1Wins = 0;
+      p2Wins = 0;
+      document.getElementById('prep-overlay').classList.add('hidden');
+      document.getElementById('result-overlay').classList.add('hidden');
+
+      const l1 = p1Load || getMyLoadout();
+      const l2 = p2Load || net.peerLoadout || getMyLoadout();
+      p1 = createFighter(true, l1.mainForm, l1.equip, l1.subForm);
+      p2 = createFighter(false, l2.mainForm, l2.equip, l2.subForm);
+      projectiles = []; hazards = []; pickups = [];
+      particles = []; popTexts = []; shockwaves = [];
+      roundTime = 99; hitstop = 0; shakeMag = 0;
+      gamePhase = 'intro'; phaseTimer = 1.0;
+      showBanner(`ROUND ${roundNum}`, '#ffd83d', 0.9);
+      SFX.gong();
+      syncHudLabels();
+    }
+
+    function handleNetMessage(msg) {
+      if (msg.type === 'pong') {
+        net.pingMs = Math.max(1, Date.now() - msg.t);
+        const pb = document.getElementById('ping-badge');
+        if (pb) {
+          pb.textContent = `${net.pingMs}ms`;
+          pb.style.background = net.pingMs < 80 ? '#d1fae5' : net.pingMs < 180 ? '#fef3c7' : '#fee2e2';
+          pb.style.color = net.pingMs < 80 ? '#065f46' : net.pingMs < 180 ? '#92400e' : '#991b1b';
+        }
+        return;
+      }
+      if (msg.type === 'error') {
+        setNetStatus(msg.msg || '进房失败', '#991b1b');
+        return;
+      }
+      if (msg.type === 'joined') {
+        net.code = msg.code;
+        net.role = msg.role;
+        net.peerPresent = !!msg.peerPresent;
+        net.peerLoadout = msg.peerLoadout || null;
+        net.peerReady = !!msg.peerReady;
+        net.active = true;
+        refreshNetUI();
+        return;
+      }
+      if (msg.type === 'peer_joined') {
+        net.peerPresent = true;
+        net.peerLoadout = msg.loadout || null;
+        net.peerReady = false;
+        SFX.pickup();
+        refreshNetUI();
+        return;
+      }
+      if (msg.type === 'peer_left') {
+        net.peerPresent = false;
+        net.peerReady = false;
+        net.myReady = false;
+        if (gamePhase !== 'prep') {
+          spawnPop(W / 2, H / 2 - 40, '对手已离开', '#ff3545', 28);
+          gamePhase = 'prep';
+          document.getElementById('prep-overlay').classList.remove('hidden');
+        }
+        refreshNetUI();
+        return;
+      }
+      if (msg.type === 'loadout') {
+        net.peerLoadout = msg.loadout || null;
+        return;
+      }
+      if (msg.type === 'peer_ready') {
+        net.peerReady = !!msg.ready;
+        refreshNetUI();
+        return;
+      }
+      if (msg.type === 'match_start') {
+        startOnlineMatch(msg.p1Loadout, msg.p2Loadout);
+        return;
+      }
+      if (msg.type === 'input' && net.role === 'p1') {
+        net.remoteInput = { left: !!msg.left, right: !!msg.right, guard: !!msg.guard };
+        if (Array.isArray(msg.actions) && msg.actions.length) {
+          net.remoteActions.push(...msg.actions);
+        }
+        return;
+      }
+      if (msg.type === 'rematch' && gamePhase === 'matchEnd') {
+        document.getElementById('result-overlay').classList.add('hidden');
+        document.getElementById('prep-overlay').classList.remove('hidden');
+        gamePhase = 'prep';
+        refreshNetUI();
+        return;
+      }
+      if (msg.type === 'state' && net.role === 'p2') {
+        applyPackedFighter(p1, msg.p1);
+        applyPackedFighter(p2, msg.p2);
+        projectiles = msg.proj || [];
+        hazards = msg.haz || [];
+        pickups = msg.pk || [];
+        roundTime = msg.rt;
+        roundNum = msg.rn;
+        p1Wins = msg.w1; p2Wins = msg.w2;
+        if (msg.bt && msg.bt !== bannerText) {
+          showBanner(msg.bt, msg.bc || '#ffd83d', msg.bd || 0.7);
+        }
+        if (msg.gp === 'matchEnd' && gamePhase !== 'matchEnd') {
+          const won = p2Wins >= 2;
+          document.getElementById('result-emoji').textContent = won ? '🏆' : '😵';
+          document.getElementById('result-title').textContent = won ? 'VICTORY!' : 'DEFEAT';
+          document.getElementById('result-sub').textContent = `最终比分 ${p2Wins} : ${p1Wins}（联机对战）`;
+          document.getElementById('result-overlay').classList.remove('hidden');
+        }
+        gamePhase = msg.gp;
+        syncHudLabels();
+      }
+    }
+
+    function sendNetTick(dt) {
+      if (!net.active || !net.peerPresent) return;
+      if (net.role === 'p2' && gamePhase === 'fight') {
+        const keySig = `${keys.left ? 1 : 0}${keys.right ? 1 : 0}${keys.guard ? 1 : 0}`;
+        const hasActions = queuedActions.length > 0;
+        if (keySig !== net.lastSentInput || hasActions) {
+          net.lastSentInput = keySig;
+          netSend({
+            type: 'input',
+            left: keys.left, right: keys.right, guard: keys.guard,
+            actions: queuedActions.splice(0, queuedActions.length),
+          });
+        }
+      } else if (net.role === 'p1' && gamePhase !== 'prep') {
+        net.syncAccum += dt;
+        if (net.syncAccum >= 0.04) { // 25Hz 快照广播
+          net.syncAccum = 0;
+          netSend({
+            type: 'state',
+            p1: packFighter(p1), p2: packFighter(p2),
+            proj: projectiles, haz: hazards, pk: pickups,
+            rt: roundTime, rn: roundNum, w1: p1Wins, w2: p2Wins,
+            gp: gamePhase,
+            bt: bannerTimer > 0 ? bannerText : '', bc: bannerColor, bd: Math.max(0.2, bannerTimer),
+          });
+        }
+      }
+    }
+
+    document.getElementById('btn-net-create').onclick = () => {
+      connectWs(() => netSend({ type: 'create', loadout: getMyLoadout() }));
+    };
+    document.getElementById('btn-net-join').onclick = () => {
+      const code = document.getElementById('net-room-input').value.replace(/\D/g, '');
+      if (code.length < 4) { setNetStatus('请输入 4 位房号', '#b45309'); return; }
+      connectWs(() => netSend({ type: 'join', code, loadout: getMyLoadout() }));
+    };
+    document.getElementById('btn-net-leave').onclick = () => {
+      if (net.ws) { try { net.ws.close(); } catch (_) {} }
+      net.active = false; net.code = null; net.role = null; net.peerPresent = false;
+      refreshNetUI();
+    };
+    document.getElementById('btn-net-copy').onclick = async () => {
+      const link = `${window.location.origin}${window.location.pathname}?room=${net.code}`;
+      try {
+        await navigator.clipboard.writeText(link);
+        setNetStatus('已复制邀请链接!', '#065f46');
+      } catch (_) {
+        prompt('复制下面链接发给好友：', link);
+      }
+    };
+
+    // 顶部按钮事件（兼顾联机 Ready）
+    document.getElementById('btn-start').onclick = () => {
+      if (net.code) {
+        if (!net.peerPresent) return;
+        net.myReady = !net.myReady;
+        netSend({ type: 'loadout', loadout: getMyLoadout() });
+        netSend({ type: 'ready', ready: net.myReady });
+        refreshNetUI();
+        return;
+      }
+      startMatch();
+    };
+    document.getElementById('btn-rematch').onclick = () => {
+      if (net.code) {
+        netSend({ type: 'rematch' });
+        document.getElementById('result-overlay').classList.add('hidden');
+        document.getElementById('prep-overlay').classList.remove('hidden');
+        gamePhase = 'prep';
+        refreshNetUI();
+        return;
+      }
+      startMatch();
+    };
     document.getElementById('btn-result-prep').onclick = () => {
       document.getElementById('result-overlay').classList.add('hidden');
       document.getElementById('prep-overlay').classList.remove('hidden');
       gamePhase = 'prep';
+      refreshNetUI();
     };
     document.getElementById('btn-prep').onclick = () => {
       document.getElementById('result-overlay').classList.add('hidden');
       document.getElementById('prep-overlay').classList.remove('hidden');
       gamePhase = 'prep';
+      refreshNetUI();
     };
     document.getElementById('btn-hitbox').onclick = (e) => {
       prep.showHitbox = !prep.showHitbox;
@@ -3192,10 +3619,43 @@
       if (!lastFrameTs) lastFrameTs = ts;
       const dt = Math.min(0.05, Math.max(0.001, (ts - lastFrameTs) / 1000));
       lastFrameTs = ts;
-      updateWorld(dt);
+      if (!net.active || net.role === 'p1') {
+        updateWorld(dt);
+      } else {
+        // 客机端仅本地更新粒子、浮字、冲击波与震屏
+        if (bannerTimer > 0) bannerTimer -= dt;
+        shakeMag *= Math.exp(-14 * dt);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i]; p.life += dt;
+          if (p.life >= p.maxLife) { particles.splice(i, 1); continue; }
+          p.vy += p.gravity * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+        }
+        for (let i = popTexts.length - 1; i >= 0; i--) {
+          const t = popTexts[i]; t.life += dt;
+          if (t.life >= t.maxLife) { popTexts.splice(i, 1); continue; }
+          t.y += t.vy * dt; t.vy *= 0.94;
+        }
+        for (let i = shockwaves.length - 1; i >= 0; i--) {
+          const s = shockwaves[i]; s.life += dt;
+          if (s.life >= s.maxLife) { shockwaves.splice(i, 1); continue; }
+          s.r += (s.maxR - s.r) * Math.min(1, dt * 13);
+        }
+        if (p1 && p2) { p1.animT += dt; p2.animT += dt; }
+      }
+      sendNetTick(dt);
       drawWorld();
       updateHud();
       requestAnimationFrame(loop);
+    }
+
+    // HTTPS 下提前提示国内极速联机入口；若 URL 带 ?room=XXXX 自动进房
+    if (window.location.protocol === 'https:' && !new URLSearchParams(window.location.search).get('ws')) {
+      document.getElementById('net-https-hint').style.display = 'block';
+    }
+    const autoRoom = new URLSearchParams(window.location.search).get('room');
+    if (autoRoom) {
+      document.getElementById('net-room-input').value = autoRoom.replace(/\D/g, '').slice(0, 4);
+      setTimeout(() => connectWs(() => netSend({ type: 'join', code: autoRoom, loadout: getMyLoadout() })), 250);
     }
 
     // 自动读取换装工坊穿搭（URL 参数优先，兜底 localStorage）
